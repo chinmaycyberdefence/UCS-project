@@ -1,3 +1,9 @@
+univention-ldap (18.5.1) unstable; urgency=medium
+
+  * Bug #54786: enable sssvlv overlay module
+
+ -- Florian Best <best@univention.de>  Wed, 13 Aug 2025 12:10:55 +0200
+
 univention-ldap (18.5.0) unstable; urgency=medium
 
   [ Marius Meschter ]
