@@ -2047,3 +2047,9 @@ msgstr ""
 
 msgid "This timestamp needs be in UTC and follow the format YYYYMMDDHHmmssZ."
 msgstr "Dieser Zeitstempel muss im UTC-Format vorliegen und dem Format YYYYMMDDHHmmssZ entsprechen."
+
+msgid "Busy"
+msgstr "Beschäftigt"
+
+msgid "VLV Error"
+msgstr "VLV-Fehler"

@@ -20,6 +20,8 @@ from functools import reduce
 from json import load
 
 from ldap import NO_SUCH_OBJECT, LDAPError
+from ldap.controls.sss import SSSRequestControl
+from ldap.controls.vlv import VLVRequestControl, VLVResponseControl
 from ldap.dn import explode_dn
 from ldap.filter import filter_format
 
@@ -634,7 +636,7 @@ class UDM_Module:
             MODULE.warning('Failed to modify LDAP object %s: %s: %s', obj.dn, e.__class__.__name__, e)
             UDM_Error(e).reraise()
 
-    def search(self, container=None, attribute=None, value=None, superordinate=None, scope='sub', filter='', simple=False, simple_attrs=None, hidden=True, serverctrls=None, response=None, allow_asterisks=True):
+    def search(self, container=None, attribute=None, value=None, superordinate=None, scope='sub', filter='', simple=False, simple_attrs=None, hidden=True, serverctrls=None, response=None, allow_asterisks=True, size=None, page=None, context_id=None, opened=False):
         """Searches for LDAP objects based on a search pattern"""
         ldap_connection, ldap_position = self.get_ldap_connection()
         if container == 'all':
@@ -646,7 +648,7 @@ class UDM_Module:
         else:
             filter_s = self._object_property_filter(attribute, value, hidden, allow_asterisks)
 
-        MODULE.info('Searching for LDAP objects: container = %s, filter = %s, superordinate = %s', container, filter_s, superordinate)
+        MODULE.info('Searching for LDAP objects', container=container, filter=filter_s, superordinate=superordinate)
         result = None
         try:
             sizelimit = int(ucr.get('directory/manager/web/sizelimit', '2000') or 2000)
@@ -663,12 +665,20 @@ class UDM_Module:
             else:
                 if self.module:
                     kwargs = {}
-                    if serverctrls and 'serverctrls' in inspect.getfullargspec(self.module.lookup).args:  # not every UDM handler supports serverctrls
+                    args = inspect.getfullargspec(self.module.lookup).args
+                    if serverctrls and 'serverctrls' in args:  # not every UDM handler supports serverctrls
                         kwargs['serverctrls'] = serverctrls
                         kwargs['response'] = response
+                    if opened and 'opened' in args:
+                        kwargs['opened'] = opened
                     result = self.module.lookup(None, ldap_connection, filter_s, base=container, superordinate=superordinate, scope=scope, sizelimit=sizelimit, **kwargs)
+                    if opened and 'opened' not in args:  # backwards compatible: not every UDM handler supports opened
+                        for obj in result:
+                            obj.open()
                 else:
                     result = None
+            if response:
+                response['vlv'] = get_vlv(response)
         except udm_errors.insufficientInformation:
             return []
         except udm_errors.ldapTimeout:
@@ -797,6 +807,17 @@ class UDM_Module:
     @property
     def supports_pagination(self):
         return not self.virtual
+
+    def pagination_controls(self, context_id, page, items_per_page, reverse, by):
+        serverctrls = []
+        if self.supports_pagination:
+            if items_per_page:
+                serverctrls.append(virtual_list_view(page, items_per_page, context_id=context_id))
+
+            rule, by = self.get_search_by_property(by)
+            if by:
+                serverctrls.append(sort_request(by, rule, reverse=reverse))
+        return serverctrls
 
     @property
     def childs(self):
@@ -1150,6 +1171,23 @@ class UDM_Module:
                 return mod.name
         return self.name
 
+    def get_search_by_property(self, by):
+        prop = self.get_property(by)
+        if prop and not prop.dontsearch:
+            rule = prop.ordering_matching_rule  # TODO: or better as part of the mapping?
+            attr = self.mapping.mapName(by)
+            if attr in ('uidNumber',):
+                rule = ''
+            if attr and rule is not None:
+                return (rule, attr)
+        return (None, None)
+
+    @property
+    def default_search_property(self):
+        identifies = self.identifies
+        if identifies and not self.get_property(identifies).dontsearch:
+            return identifies
+
     @property
     def mapping(self):
         if hasattr(self.module, 'mapping'):
@@ -1250,10 +1288,35 @@ def _get_module(flavor, ldap_dn, attributes=None, ldap_connection=None, ldap_pos
     MODULE.error('Identified modules %r for %s (flavor=%s) does not have a relating UDM module.', modules, ldap_dn, flavor)
 
 
-def list_objects(container, object_type=None, ldap_connection=None, ldap_position=None):
+def sort_request(by, rule='', reverse=False):
+    return SSSRequestControl(ordering_rules=['%s%s%s%s' % ('-' if reverse else '', by, ':' if rule else '', rule)])
+
+
+def virtual_list_view(page, items_per_page, context_id=None):
+    offset = (((page or 1) - 1) * items_per_page)
+    return VLVRequestControl(
+        after_count=items_per_page - 1,
+        before_count=0,
+        offset=offset + 1,
+        content_count=0,
+        criticality=True,
+        context_id=context_id,
+    )
+
+
+def get_vlv(ctrls):
+    for control in ctrls.get('ctrls', []):
+        if control.controlType == VLVResponseControl.controlType:
+            return control
+    return None
+
+
+def list_objects(container, object_type=None, ldap_connection=None, ldap_position=None, page=None, size=0, context_id=None):
     """Yields UDM objects"""
+    response = {}
+    serverctrls = [] if size == 0 else [sort_request('univentionObjectType'), virtual_list_view(page, size, context_id)]  # TODO: where do we know from, how we can sort?
     try:
-        result = ldap_connection.authz_connection.search(base=container, scope='one')
+        result = ldap_connection.authz_connection.search(base=container, scope='one', serverctrls=serverctrls, response=response)
     except (LDAPError, udm_errors.ldapError):
         raise
     except udm_errors.noObject:
@@ -1264,6 +1327,8 @@ def list_objects(container, object_type=None, ldap_connection=None, ldap_positio
         raise SearchLimitReached()
     except udm_errors.base as exc:
         UDM_Error(exc).reraise()
+    # vlv = get_vlv(response)
+    # vlv.context_id
     for dn, attrs in result:
         modules = udm_modules.objectType(None, ldap_connection, dn, attrs)
         if not modules:

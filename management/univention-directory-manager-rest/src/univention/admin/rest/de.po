@@ -636,3 +636,6 @@ msgstr "z.B. DNS oder DHCP Referenzen eines Computers"
 #: src/univention/admin/rest/module.py:2406
 msgid "e.g. temporary objects, locks, etc."
 msgstr "z.B. temporäre Objekte, Locks, etc."
+
+msgid "Current page"
+msgstr "Aktuelle Seite"
