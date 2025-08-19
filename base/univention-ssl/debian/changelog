@@ -1,8 +1,12 @@
-univention-ssl (16.5.0) UNRELEASED; urgency=medium
+univention-ssl (16.5.0) unstable; urgency=medium
 
+  [ Marius Meschter ]
   * Bug #59082: UCS 5.2-5 version bump
 
- -- Marius Meschter <marius.meschter@univention.de>  Mon, 02 Mar 2026 10:20:12 +0100
+  [ Florian Best ]
+  * Bug #55411: replace M2Crypto with python3-cryptography
+
+ -- Florian Best <best@univention.de>  Mon, 23 Mar 2026 12:28:39 +0100
 
 univention-ssl (16.4.0) unstable; urgency=medium
 

@@ -1,3 +1,9 @@
+univention-directory-manager-modules (17.5.5) unstable; urgency=medium
+
+  * Bug #55411: replace M2Crypto with python3-cryptography
+
+ -- Florian Best <best@univention.de>  Mon, 23 Mar 2026 12:28:31 +0100
+
 univention-directory-manager-modules (17.5.4) unstable; urgency=medium
 
   * Bug #59132: on errors show path of custom hooks/syntax
