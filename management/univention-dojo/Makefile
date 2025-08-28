@@ -45,7 +45,7 @@ dojo: dojo-release-$(VER)-src.tar.gz
 	patch -d $@.tmp -p0 -i ../fix_dojox_enhancedgrid_selection_icon.patch
 	mv $@.tmp $@
 
-libs/dgrid: dgrid-1.1.0.tar.gz
+libs/dgrid: dgrid-1.3.3.tar.gz
 	mkdir -p libs
 	$(RM) -r $@.tmp
 	tar -C libs --no-same-owner -xf $< --transform="s|^[^/]*|$(@F).tmp|"
