@@ -1,0 +1,1 @@
+mv_conffile /etc/univention/templates/files/etc/ldap/slapd.conf.d/41univention-ldap-overlay-memberof /etc/univention/templates/files/etc/ldap/slapd.conf.d/39univention-ldap-overlay-memberof 14.4.0~
