@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: Univention Corporate Server - Manual for users and "
 "administrators\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-06 14:02+0000\n"
-"PO-Revision-Date: 2025-11-06 15:04+0100\n"
+"POT-Creation-Date: 2026-02-24 10:09+0000\n"
+"PO-Revision-Date: 2026-02-24 11:13+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: ../../computers/basic-system-services.rst:7
 msgid "Basic system services"
@@ -350,8 +350,10 @@ msgstr ""
 ":program:`Logrotate`. Diese Logdateien haben globale und spezifische "
 "Einstellungen für :program:`Logrotate`. Die |UCSUCRV| :samp:`logrotate"
 "/listener-modules/{<directive>}` konfiguriert die globalen Einstellungen."
-" Die `logrotate(8) <https://manpages.debian.org/bookworm/logrotate/logrotate.8.en.html>`_ Dokumentation beschreibt die Funktionalität "
-"im Detail. UCS unterstützt folgende Direktiven:"
+" Die `logrotate(8) "
+"<https://manpages.debian.org/bookworm/logrotate/logrotate.8.en.html>`_ "
+"Dokumentation beschreibt die Funktionalität im Detail. UCS unterstützt "
+"folgende Direktiven:"
 
 #: ../../computers/basic-system-services.rst:183
 msgid "Default value: ``weekly``"
@@ -1011,259 +1013,74 @@ msgstr "Verfügbare Kernel-Varianten"
 
 #: ../../computers/configure-hardware.rst:14
 msgid ""
-"The standard kernel in UCS 5.0 is based on the Linux kernel 4.19. In "
-"principle, there are three different types of kernel packages:"
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-kernel-packages` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"Der Standard-Kernel in UCS 5.0 basiert auf dem Linux-Kernel 4.19.  "
-"Prinzipiell sind drei verschiedene Arten von Kernel-Paketen zu "
-"unterscheiden:"
+"Der Inhalt dieses Abschnitts ist umgezogen nach "
+":external+uv-ucs-operation:ref:`system-administration-kernel-packages` in :cite:t:`uv-ucs-operation`."
 
-#: ../../computers/configure-hardware.rst:17
-msgid ""
-"A *kernel image package* provides an executable kernel which can be "
-"installed and started."
-msgstr ""
-"Ein *Kernel-Image-Paket* stellt einen lauffähigen Kernel bereit, der "
-"installiert und gestartet werden kann."
-
-#: ../../computers/configure-hardware.rst:20
-msgid ""
-"A *kernel source package* provides the source code for a kernel. From "
-"this source, a tailor-made kernel can be created, and functions can be "
-"activated or deactivated."
-msgstr ""
-"Ein *Kernel-Source-Paket* stellt den Quellcode für einen Kernel bereit. "
-"Aus diesem kann beispielsweise ein angepasster Kernel erstellt werden, "
-"indem Funktionen aktiviert oder deaktiviert werden können."
-
-#: ../../computers/configure-hardware.rst:24
-msgid ""
-"A *kernel header package* provides interface information which is "
-"required by external packages if these have to access kernel functions. "
-"This information is usually necessary for compiling external kernel "
-"drivers."
-msgstr ""
-"Ein *Kernel-Header-Paket* stellt Schnittstellen-Informationen bereit, die"
-" von externen Paketen benötigt werden, wenn diese auf Kernel-Funktionen "
-"zugreifen müssen. Sie werden typischerweise zum Übersetzen externer "
-"Kernel-Treiber benötigt."
-
-#: ../../computers/configure-hardware.rst:28
-msgid ""
-"Normally, the operation of a UCS system only requires the installation of"
-" one kernel image package."
-msgstr ""
-"Im Regelfall ist für den Betrieb eines UCS-Systems nur die Installation "
-"eines Kernel-Image-Paketes notwendig."
-
-#: ../../computers/configure-hardware.rst:31
-msgid ""
-"Several kernel versions can be installed in parallel. This makes sure "
-"that there is always an older version available to which can be reverted "
-"in case of an error. So-called meta packages are available which always "
-"refer to the kernel version currently recommended for UCS. In case of an "
-"update, the new kernel version will be installed, making it possible to "
-"keep the system up to date at any time."
-msgstr ""
-"Mehrere Kernel-Varianten können parallel installiert sein. Dies stellt "
-"sicher, dass im Fehlerfall immer auf eine ältere Variante zurückgegriffen"
-" werden kann. Um ein System trotzdem immer auf dem jeweils aktuellen "
-"Stand halten zu können, werden sogenannte Meta-Pakete bereit gestellt, "
-"die immer auf die aktuell für UCS empfohlene Kernel-Version verweisen und"
-" diese im Update-Fall jeweils nachinstallieren."
-
-#: ../../computers/configure-hardware.rst:41
+#: ../../computers/configure-hardware.rst:21
 msgid "Hardware drivers / kernel modules"
 msgstr "Treiber-Management / Kernel-Module"
 
-#: ../../computers/configure-hardware.rst:43
+#: ../../computers/configure-hardware.rst:23
 msgid ""
-"The boot process occurs in two steps using an initial RAM disk (*initrd* "
-"for short). This is composed of an archive with further drivers and "
-"programs."
+"The content of this section moved to the following locations in in "
+":cite:t:`uv-ucs-operation`:"
 msgstr ""
-"Der Boot-Prozess erfolgt zweistufig unter Verwendung einer Initial RAM "
-"Disk (kurz *initrd*). Diese besteht aus einem Archiv mit weiteren "
-"Treibern und Programmen."
+"Der Inhalt dieses Abschnitts ist umgezogen in folgende Abschnitte in "
+" :cite:t:`uv-ucs-operation` umgezogen:"
 
-#: ../../computers/configure-hardware.rst:46
+#: ../../computers/configure-hardware.rst:26
 msgid ""
-"The GRUB boot manager (see :ref:`grub`) loads the kernel and the *initrd*"
-" into the system memory, where the *initrd* archive is extracted and "
-"mounted as a temporary root file system. The real root file system is "
-"then mounted from this, before the temporary archive is removed and the "
-"system start implemented."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"loading`"
 msgstr ""
-"Der Boot-Manager GRUB (siehe :ref:`grub`) lädt den Kernel und die "
-"*initrd* in den Arbeitsspeicher, wo das *initrd*-Archiv entpackt und als "
-"temporäres Root-Dateisystem gemountet wird. Aus diesem wird dann das "
-"tatsächliche Root-Dateisystem eingebunden, woraufhin abschließend das "
-"temporäre Archiv wieder entfernt und der Systemstart eingeleitet wird."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"loading`"
 
-#: ../../computers/configure-hardware.rst:51
+#: ../../computers/configure-hardware.rst:27
 msgid ""
-"The drivers to be used are recognized automatically during system start "
-"and loaded via the :program:`udev` device manager. At this point, the "
-"necessary device links are also created under :file:`/dev/`. If drivers "
-"are not recognized (which can occur if no respective hardware IDs are "
-"registered or hardware is employed which cannot be recognized "
-"automatically, e.g., ISA boards), kernel modules to be loaded can be "
-"added via |UCSUCRV| :envvar:`kernel/modules`. If more than one kernel "
-"module is to be loaded, these must be separated by a semicolon. The "
-"|UCSUCRV| :envvar:`kernel/blacklist` can be used to configure a list of "
-"one or more kernel modules for which automatic loading should be "
-"prevented. Multiple entries must also be separated by a semicolon."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"detection`"
 msgstr ""
-"Die zu verwendenden Treiber werden beim Systemstart automatisch erkannt "
-"und durch den Device Manager :program:`udev` geladen.  Dabei werden "
-"außerdem die notwendigen System-Verknüpfungen unter :file:`/dev/` "
-"angelegt. Wenn Treiber nicht erkannt werden (was vorkommen kann, wenn "
-"keine entsprechenden Hardware-IDs registriert sind oder Hardware "
-"verwendet wird, die nicht automatisch erkannt werden kann, etwa ISA-"
-"Steckkarten), so können zu ladende Kernel-Module durch die |UCSUCRV| "
-":envvar:`kernel/modules` hinzugefügt werden. Soll mehr als ein Kernel-"
-"Modul geladen werden, so müssen diese durch ein Semikolon voneinander "
-"getrennt werden. Mit der |UCSUCRV| :envvar:`kernel/blacklist` kann eine "
-"Liste von einem oder mehreren Kernel-Modulen konfiguriert werden, für die"
-" das automatische Laden verhindert wird. Mehrere Einträge müssen "
-"ebenfalls durch ein Semikolon getrennt werden."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"detection`"
 
-#: ../../computers/configure-hardware.rst:62
+#: ../../computers/configure-hardware.rst:28
 msgid ""
-"Unlike other operating systems, the Linux kernel (with very few "
-"exceptions) provides all drivers for hardware components from one source."
-" For this reason, it is not normally necessary to install drivers from "
-"external sources subsequently."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"standard`"
 msgstr ""
-"Im Gegensatz zu anderen Betriebssystemen liefert der Linux-Kernel (von "
-"wenigen Ausnahmen abgesehen) alle Treiber für Komponenten aus einer Hand."
-" Im Regelfall ist es deshalb nicht notwendig Treiber aus externen Quellen"
-" nachzuinstallieren."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"standard`"
 
-#: ../../computers/configure-hardware.rst:67
+#: ../../computers/configure-hardware.rst:29
 msgid ""
-"However, if external drivers or kernel modules are required, they can be "
-"integrated via the DKMS framework (Dynamic Kernel Module Support). This "
-"provides a standardized interface for kernel sources, which are then "
-"built automatically for every installed kernel (insofar as the source "
-"package is compatible with the respective kernel). For this to happen, "
-"the kernel header package :program:`linux-headers-amd64` must be "
-"installed in addition to the :program:`dkms` package. Please note that "
-"not all the external kernel modules are compatible with all kernels."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"external`"
 msgstr ""
-"Wenn doch externe Treiber oder Kernelmodule benötigt werden, können diese"
-" über *Dynamic Kernel Module Support* (DKMS) eingebunden werden. Es "
-"stellt eine standardisierte Schnittstelle für Kernelquellen bereit und "
-"erlaubt es, Module automatisch für jeden installierten Kernel zu "
-"übersetzen. Dazu müssen neben dem Paket :program:`dkms` auch die Kernel-"
-"Header-Pakete :program:`linux-headers-amd64` für die gewünschten Kernel "
-"installiert werden. Zu beachten ist, dass nicht alle externen "
-"Kernelmodule mit allen Kernel kompatibel sind."
+":external+uv-ucs-operation:ref:`system-administration-kernel-modules-"
+"external`"
 
-#: ../../computers/configure-hardware.rst:79
+#: ../../computers/configure-hardware.rst:34
 msgid "GRUB boot manager"
 msgstr "GRUB Boot-Manager"
 
-#: ../../computers/configure-hardware.rst:81
+#: ../../computers/configure-hardware.rst:36
 msgid ""
-"In |UCSUCS| GNU GRUB 2 is used as the boot manager. GRUB provides a menu "
-"which allows the selection of a Linux kernel or another operating system "
-"to be booted. GRUB can also access file systems directly and can thus, "
-"for example, load another kernel in case of an error."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-boot-manager` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"Als Boot-Manager wird in |UCSUCS| GNU GRUB 2 verwendet. GRUB stellt ein "
-"Auswahlmenü bereit, aus dem eine zu bootende Linux-Kernel-Variante oder "
-"ein weiteres Betriebssystem ausgewählt werden kann. GRUB kann auch direkt"
-" auf Dateisysteme zugreifen, so dass im Fehlerfall etwa ein abweichender "
-"Kernel geladen werden kann."
+"Der Inhalt dieses Abschnitts ist umgezogen nach "
+":external+uv-ucs-operation:ref"
+":`system-administration-boot-manager` in :cite:t:`uv-ucs-operation`."
 
-#: ../../computers/configure-hardware.rst:88
-#: ../../computers/configure-hardware.rst:91
-msgid "GRUB menu"
-msgstr "GRUB-Auswahlmenü"
-
-#: ../../computers/configure-hardware.rst:93
-msgid ""
-"GRUB gets loaded in a two-step procedure; in the Master Boot Record of "
-"the hard drive, the Stage 1 loader is written which refers to the data of"
-" Stage 2, which in turn manages the rest of the boot procedure."
-msgstr ""
-"GRUB wird in einem zweistufigen Verfahren geladen: in den Master Boot "
-"Record der Festplatte wird der Stage 1-Loader geschrieben, der auf die "
-"Daten der Stage 2 verweist, welche den Großteil des übrigen Boot-Vorgangs"
-" übernimmt."
-
-#: ../../computers/configure-hardware.rst:97
-msgid ""
-"The selection of kernels to be started in the boot menu is stored in the "
-"file :file:`/boot/grub/grub.cfg`. This file is generated automatically; "
-"all installed kernel packages are available for selection. The memory "
-"test program :command:`Memtest86+` can be started by selecting the option"
-" :guilabel:`Memory test` and performs a consistency check for the main "
-"memory."
-msgstr ""
-"Die Auswahl der zu startenden Kernel im Boot-Menü wird in der Datei "
-":file:`/boot/grub/grub.cfg` abgelegt. Diese Datei wird automatisch "
-"generiert, es stehen alle installierten Kernel-Pakete zur Auswahl. Durch "
-"Auswahl der Option :guilabel:`Memory test` kann das Speicher-Testprogramm"
-" :command:`Memtest86+` gestartet werden, das Konsistenzprüfungen auf dem "
-"Arbeitsspeicher durchführt."
-
-#: ../../computers/configure-hardware.rst:103
-msgid ""
-"There is a five second waiting period during which the kernel to be "
-"booted can be selected. This delay can be changed via the |UCSUCRV| "
-":envvar:`grub/timeout`."
-msgstr ""
-"Standardmäßig wird fünf Sekunden auf die Auswahl des zu bootenden Kernels"
-" gewartet. Durch die |UCSUCRV| :envvar:`grub/timeout` kann ein "
-"abweichender Wert in Sekunden konfiguriert werden."
-
-#: ../../computers/configure-hardware.rst:106
-#, python-brace-format
-msgid ""
-"By default a screen size of ``800x600`` pixels and 16 Bit color depth is "
-"preset. A different value can be set via the |UCSUCRV| "
-":envvar:`grub/gfxmode`. Only resolutions are supported which can be set "
-"via VESA BIOS extensions. A list of available modes can be found in `VESA"
-" BIOS Extensions <w-vesa-bios-extensions_>`_. The input must be specified"
-" in the format :samp:`{HORIZONTAL}x{VERTICAL}@{COLOURDEPTHBIT}`, so for "
-"example ``1024x768@16``."
-msgstr ""
-"In der Grundeinstellung wird in einen ``800x600`` Pixel großen Bildschirm"
-" unter 16 Bit Farbtiefe gewechselt. Durch die |UCSUCRV| "
-":envvar:`grub/gfxmode` kann ein anderer Modus ausgewählt werden. Es "
-"werden nur Auflösungen unterstützt, die über VESA BIOS Extentions gesetzt"
-" werden können. Eine Liste der verfügbaren Modi findet sich unter `VESA "
-"BIOS Extensions <w-vesa-bios-extentions_>`_. Die Eingabe erfolgt im "
-"Format :samp:`{HORIZONTAL}x{VERTIKAL}@{FARBTIEFEBIT}`, also z.B. "
-"``1024x768@16``."
-
-#: ../../computers/configure-hardware.rst:114
-msgid ""
-"Kernel options for the started Linux kernel can be passed with the "
-"|UCSUCRV| :envvar:`grub/append`. |UCSUCRV| :envvar:`grub/xenhopt` can be "
-"used to pass options to the Xen hypervisor."
-msgstr ""
-"Kernel-Optionen für die gestarteten Linux-Kernel können mit der |UCSUCRV|"
-" :envvar:`grub/append` übergeben werden. Mit der :envvar:`grub/xenhopt` "
-"können Optionen an den Xen-Hypervisor übergeben werden."
-
-#: ../../computers/configure-hardware.rst:118
-msgid ""
-"The graphic representation of the boot procedure - the so-called splash "
-"screen - can be deactivated by setting |UCSUCRV| "
-":envvar:`grub/bootsplash` to ``nosplash``."
-msgstr ""
-"Die grafische Darstellung während des Bootvorgangs - der sogenannte "
-"Splash-Screen - kann durch Setzen der |UCSUCRV| :envvar:`grub/bootsplash`"
-" auf ``nosplash`` deaktiviert werden."
-
-#: ../../computers/configure-hardware.rst:125
+#: ../../computers/configure-hardware.rst:43
 msgid "Network configuration"
 msgstr "Netzwerk Konfiguration"
 
-#: ../../computers/configure-hardware.rst:127
+#: ../../computers/configure-hardware.rst:45
 msgid ""
 "The configuration of network interfaces can be adjusted with the UMC "
 "module :guilabel:`Network settings`."
@@ -1271,7 +1088,7 @@ msgstr ""
 "Die Konfiguration von Netzwerk-Interfaces kann über das UMC-Modul "
 ":guilabel:`Netzwerk-Einstellungen` angepasst werden."
 
-#: ../../computers/configure-hardware.rst:130
+#: ../../computers/configure-hardware.rst:48
 msgid ""
 "The configuration is saved in |UCSUCR| variables, which can also be set "
 "directly. These variables are listed in the individual sections."
@@ -1280,12 +1097,12 @@ msgstr ""
 " gesetzt werden können. Die Variablen sind in den einzelnen Abschnitten "
 "aufgeführt."
 
-#: ../../computers/configure-hardware.rst:135
-#: ../../computers/configure-hardware.rst:138
+#: ../../computers/configure-hardware.rst:53
+#: ../../computers/configure-hardware.rst:56
 msgid "Configuring the network settings"
 msgstr "Konfiguration der Netzwerkeinstellungen"
 
-#: ../../computers/configure-hardware.rst:140
+#: ../../computers/configure-hardware.rst:58
 #, python-brace-format
 msgid ""
 "All the network cards available in the system are listed under *IPv4 "
@@ -1296,7 +1113,7 @@ msgstr ""
 "System verfügbaren Netzwerkkarten aufgeführt (es werden nur "
 "Netzwerkinterfaces im Schema :samp:`eth{X}` dargestellt)."
 
-#: ../../computers/configure-hardware.rst:144
+#: ../../computers/configure-hardware.rst:62
 msgid ""
 "Network interfaces can be configured for IPv4 and/or IPv6. IPv4 addresses"
 " have a 32-bit length and are generally written in four blocks in decimal"
@@ -1310,11 +1127,11 @@ msgstr ""
 "IPv6-Adressen vier Mal so lang sind und typischerweise hexadezimal "
 "dargestellt werden (z.B. ``2001:0DB8:FE29:DE27:0000:0000:0000:0000``)."
 
-#: ../../computers/configure-hardware.rst:152
+#: ../../computers/configure-hardware.rst:70
 msgid "Configuration of IPv4 addresses"
 msgstr "Konfiguration von IPv4-Adressen"
 
-#: ../../computers/configure-hardware.rst:154
+#: ../../computers/configure-hardware.rst:72
 msgid ""
 "If the *Dynamic (DHCP)* option was not chosen, the IP address to be bound"
 " to the network card must be entered. In addition to the *IPv4 address* "
@@ -1330,7 +1147,7 @@ msgstr ""
 " Sofern die Option *Dynamisch (DHCP)* nicht aktiviert wird, werden die "
 "aus der DHCP-Anfrage erhaltenen Werte dann statisch konfiguriert."
 
-#: ../../computers/configure-hardware.rst:160
+#: ../../computers/configure-hardware.rst:78
 #, python-brace-format
 msgid ""
 "Server systems can also be configured via DHCP. This is necessary for "
@@ -1343,7 +1160,7 @@ msgstr ""
 "Adresse für einen Server fehl, wird ersatzweise eine zufällige Link-"
 "Local-Adresse (:samp:`169.254.{x}.{y}`) konfiguriert."
 
-#: ../../computers/configure-hardware.rst:165
+#: ../../computers/configure-hardware.rst:83
 msgid ""
 "For UCS server systems the address received via DHCP is also written to "
 "the LDAP directory."
@@ -1351,7 +1168,7 @@ msgstr ""
 "Die über DHCP erhaltene Adresse wird für UCS-Serversysteme auch in das "
 "LDAP-Verzeichnis geschrieben."
 
-#: ../../computers/configure-hardware.rst:170
+#: ../../computers/configure-hardware.rst:88
 msgid ""
 "Not all services (e.g., DNS servers) are suitable for use on a DHCP-based"
 " server."
@@ -1359,30 +1176,30 @@ msgstr ""
 "Nicht alle Dienste (z.B. DNS-Server) sind für eine Verwendung auf einem "
 "DHCP-basierten Server geeignet."
 
-#: ../../computers/configure-hardware.rst:173
-#: ../../computers/configure-hardware.rst:202
-#: ../../computers/configure-hardware.rst:216
-#: ../../computers/configure-hardware.rst:244
+#: ../../computers/configure-hardware.rst:91
+#: ../../computers/configure-hardware.rst:120
+#: ../../computers/configure-hardware.rst:134
+#: ../../computers/configure-hardware.rst:162
 msgid "UCR variables:"
 msgstr "UCR Variablen:"
 
-#: ../../computers/configure-hardware.rst:175
+#: ../../computers/configure-hardware.rst:93
 msgid ":envvar:`interfaces/ethX/address`"
 msgstr ":envvar:`interfaces/ethX/address`"
 
-#: ../../computers/configure-hardware.rst:176
+#: ../../computers/configure-hardware.rst:94
 msgid ":envvar:`interfaces/ethX/netmask`"
 msgstr ":envvar:`interfaces/ethX/netmask`"
 
-#: ../../computers/configure-hardware.rst:177
+#: ../../computers/configure-hardware.rst:95
 msgid ":envvar:`interfaces/ethX/type`"
 msgstr ":envvar:`interfaces/ethX/type`"
 
-#: ../../computers/configure-hardware.rst:178
+#: ../../computers/configure-hardware.rst:96
 msgid ":envvar:`gateway`"
 msgstr ":envvar:`gateway`"
 
-#: ../../computers/configure-hardware.rst:180
+#: ../../computers/configure-hardware.rst:98
 msgid ""
 "Besides the physical interfaces, additional virtual interfaces can also "
 "be defined in the form :envvar:`interfaces/ethX_Y/setting`."
@@ -1391,11 +1208,11 @@ msgstr ""
 "Interfaces in der Form :envvar:`interfaces/ethX_Y/setting` definiert "
 "werden."
 
-#: ../../computers/configure-hardware.rst:186
+#: ../../computers/configure-hardware.rst:104
 msgid "Configuration of IPv6 addresses"
 msgstr "Konfiguration von IPv6-Adressen"
 
-#: ../../computers/configure-hardware.rst:188
+#: ../../computers/configure-hardware.rst:106
 msgid ""
 "The IPv6 address can be configured in two ways: Stateless address "
 "autoconfiguration (SLAAC) is employed in the :guilabel:`Autoconfiguration"
@@ -1411,7 +1228,7 @@ msgstr ""
 " auch durch Angabe von *IPv6-Adresse* und *IPv6-Präfix* statisch "
 "konfiguriert werden."
 
-#: ../../computers/configure-hardware.rst:194
+#: ../../computers/configure-hardware.rst:112
 msgid ""
 "In contrast to DHCP, in SLAAC there is no assignment of additional data "
 "such as the DNS server to be used. There is an additional protocol for "
@@ -1430,19 +1247,19 @@ msgstr ""
 "*default*, für alle anderen Adressen können funktionale Bezeichner "
 "vergeben werden, z.B. ``Interface-Mailserver``."
 
-#: ../../computers/configure-hardware.rst:204
+#: ../../computers/configure-hardware.rst:122
 msgid ":envvar:`interfaces/ethX/ipv6/address`"
 msgstr ":envvar:`interfaces/ethX/ipv6/address`"
 
-#: ../../computers/configure-hardware.rst:205
+#: ../../computers/configure-hardware.rst:123
 msgid ":envvar:`interfaces/ethX/ipv6/prefix`,"
 msgstr ":envvar:`interfaces/ethX/ipv6/prefix`,"
 
-#: ../../computers/configure-hardware.rst:206
+#: ../../computers/configure-hardware.rst:124
 msgid ":envvar:`interfaces/ethX/ipv6/acceptRA` activates SLAAC"
 msgstr ":envvar:`interfaces/ethX/ipv6/acceptRA` aktiviert SLAAC"
 
-#: ../../computers/configure-hardware.rst:208
+#: ../../computers/configure-hardware.rst:126
 msgid ""
 "Further network settings can be performed under :guilabel:`Global network"
 " settings`."
@@ -1450,7 +1267,7 @@ msgstr ""
 "Unter :guilabel:`Globale Netzwerk-Einstellungen` können weitere "
 "netzwerkbezogene Einstellungen vorgenommen werden."
 
-#: ../../computers/configure-hardware.rst:211
+#: ../../computers/configure-hardware.rst:129
 msgid ""
 "The IP addresses for the standard gateways in the subnetwork can be "
 "entered under *Gateway (IPv4)* and *Gateway (IPv6)*. It is not obligatory"
@@ -1464,23 +1281,23 @@ msgstr ""
 "jedoch empfohlen. Ein hier konfiguriertes IPv6-Gateway hat Vorrang vor "
 "Router Advertisements, die ansonsten die Route ändern könnten."
 
-#: ../../computers/configure-hardware.rst:218
+#: ../../computers/configure-hardware.rst:136
 msgid ":envvar:`ipv6/gateway`"
 msgstr ":envvar:`ipv6/gateway`"
 
-#: ../../computers/configure-hardware.rst:223
+#: ../../computers/configure-hardware.rst:141
 msgid "Configuring the name servers"
 msgstr "Konfiguration der Nameserver"
 
-#: ../../computers/configure-hardware.rst:225
+#: ../../computers/configure-hardware.rst:143
 msgid "There are two types of DNS servers:"
 msgstr "Zwei Typen von DNS-Servern werden unterschieden:"
 
-#: ../../computers/configure-hardware.rst:227
+#: ../../computers/configure-hardware.rst:145
 msgid "External DNS Server"
 msgstr "Externer DNS Server"
 
-#: ../../computers/configure-hardware.rst:228
+#: ../../computers/configure-hardware.rst:146
 msgid ""
 "An *External DNS Server* is employed for the resolution of host names and"
 " addresses outside of the UCS domain, e.g., ``univention.de``. This is "
@@ -1491,11 +1308,11 @@ msgstr ""
 "Dies ist typischerweise ein Nameserver, der vom Internet Provider "
 "betrieben wird."
 
-#: ../../computers/configure-hardware.rst:232
+#: ../../computers/configure-hardware.rst:150
 msgid "Domain DNS Server"
 msgstr "Domänen DNS Server"
 
-#: ../../computers/configure-hardware.rst:233
+#: ../../computers/configure-hardware.rst:151
 msgid ""
 "A *Domain DNS Server* is a local name server in the UCS domain. This name"
 " server usually administrates host names and IP addresses belonging to "
@@ -1511,7 +1328,7 @@ msgstr ""
 "im LDAP-Verzeichnisdienst gespeichert, d.h. alle Domänen-DNS-Server "
 "liefern identische Daten aus."
 
-#: ../../computers/configure-hardware.rst:239
+#: ../../computers/configure-hardware.rst:157
 msgid ""
 "A local DNS server is set up on the |UCSPRIMARYDN|, |UCSBACKUPDN| and "
 "|UCSREPLICADN| system roles. Here, you can configure which server should "
@@ -1523,19 +1340,19 @@ msgstr ""
 "Server* konfiguriert werden, welcher Server primär für die "
 "Namensauflösung verwendet wird."
 
-#: ../../computers/configure-hardware.rst:246
+#: ../../computers/configure-hardware.rst:164
 msgid ":envvar:`nameserver1` to :envvar:`nameserver3`"
 msgstr ":envvar:`nameserver1` bis :envvar:`nameserver3`"
 
-#: ../../computers/configure-hardware.rst:247
+#: ../../computers/configure-hardware.rst:165
 msgid ":envvar:`dns/forwarder1` to :envvar:`dns/forwarder3`,"
 msgstr ":envvar:`dns/forwarder1` bis :envvar:`dns/forwarder3`,"
 
-#: ../../computers/configure-hardware.rst:252
+#: ../../computers/configure-hardware.rst:170
 msgid "Bridges, bonding, VLANs"
 msgstr "Bridges, Bonding, VLANs"
 
-#: ../../computers/configure-hardware.rst:254
+#: ../../computers/configure-hardware.rst:172
 msgid ""
 "UCS supports advanced network configurations using bridging, bonding and "
 "virtual networks (VLAN):"
@@ -1543,7 +1360,7 @@ msgstr ""
 "UCS unterstützt komplexe Netzwerk-Konfigurationen mit Bridges, Bonding "
 "und VLAN-Netzen:"
 
-#: ../../computers/configure-hardware.rst:257
+#: ../../computers/configure-hardware.rst:175
 msgid ""
 "Bridging is often used with virtualization to connect multiple virtual "
 "machines running on a host through one shared physical network interface."
@@ -1552,7 +1369,7 @@ msgstr ""
 "virtualisierte Netzwerkkarten einer virtuellen Maschine mit der "
 "physischen Netzwerkkarte des Virtualisierungsservers zu verbinden."
 
-#: ../../computers/configure-hardware.rst:260
+#: ../../computers/configure-hardware.rst:178
 msgid ""
 "Bonding allows failover redundancy for hosts with multiple physical "
 "network interfaces to the same network."
@@ -1560,7 +1377,7 @@ msgstr ""
 "Bonding erhöht die Ausfallsicherheit, in dem mehrere physikalische "
 "Netzwerkkarten für den Zugriff auf ein Netzwerk gebündelt werden."
 
-#: ../../computers/configure-hardware.rst:263
+#: ../../computers/configure-hardware.rst:181
 msgid ""
 "VLANs can be used to separate network traffic logically while using only "
 "one (or more) physical network interface."
@@ -1569,11 +1386,11 @@ msgstr ""
 "physikalischen Netzwerk logisch auf ein oder mehrere virtuelle Unternetze"
 " aufzuteilen."
 
-#: ../../computers/configure-hardware.rst:269
+#: ../../computers/configure-hardware.rst:187
 msgid "Configure bridging"
 msgstr "Konfiguration von Bridging"
 
-#: ../../computers/configure-hardware.rst:276
+#: ../../computers/configure-hardware.rst:194
 msgid ""
 "The most common application scenario for *bridging* is the shared use of "
 "a physical network card by one or more virtual machines. Instead of one "
@@ -1592,7 +1409,7 @@ msgstr ""
 "miteinander verbunden werden. Die verwendete Hardware-Netzwerkkarte wird "
 "als *Bridge Port* bezeichnet."
 
-#: ../../computers/configure-hardware.rst:283
+#: ../../computers/configure-hardware.rst:201
 msgid ""
 "In order to configure a bridge, ``Bridge`` must be selected as the "
 "*Interface type* under :guilabel:`Add`. The *Name of new bridge "
@@ -1603,7 +1420,7 @@ msgstr ""
 "Bridge-Netzwerkgerätes* kann beliebig gewählt werden. Anschließend muss "
 "auf :guilabel:`Weiter` geklickt werden."
 
-#: ../../computers/configure-hardware.rst:287
+#: ../../computers/configure-hardware.rst:205
 msgid ""
 "The physical network card intended to act as the uplink can be selected "
 "under *Bridge ports*. In the typical scenario of connecting virtual "
@@ -1620,7 +1437,7 @@ msgstr ""
 "Netzwerkschleifen eingesetzt. Der Linux-Kernel implementiert lediglich "
 "STP, nicht die Varianten Rapid STP oder Multiple STP."
 
-#: ../../computers/configure-hardware.rst:294
+#: ../../computers/configure-hardware.rst:212
 msgid ""
 "The *Forwarding delay* setting configures the waiting time in seconds "
 "during which information is collected about the network topology when a "
@@ -1638,7 +1455,7 @@ msgstr ""
 "führen, da die während der Wartezeit versendeten Pakete nicht "
 "weitergeleitet werden."
 
-#: ../../computers/configure-hardware.rst:301
+#: ../../computers/configure-hardware.rst:219
 msgid ""
 "The *Additional bridge options* input field can be used to configure "
 "arbitrary bridge parameters. This is only necessary in exceptional cases;"
@@ -1649,10 +1466,10 @@ msgstr ""
 "Über das Eingabefeld *Weitere Geräteoptionen* können beliebige weitere "
 "Bridge-Parameter konfiguriert werden. Dies ist nur in Ausnahmefällen "
 "nötig, eine Übersicht der möglichen Einstellungen findet sich in der "
-"Manpage `bridge-utils-interfaces(5) <https://manpages.debian.org/bookworm/bridge-"
-"utils/bridge-utils-interfaces.5.en.html>`_."
+"Manpage `bridge-utils-interfaces(5) <https://manpages.debian.org/bookworm"
+"/bridge-utils/bridge-utils-interfaces.5.en.html>`_."
 
-#: ../../computers/configure-hardware.rst:307
+#: ../../computers/configure-hardware.rst:225
 msgid ""
 "Clicking on :guilabel:`Next` offers the possibility of optionally "
 "assigning the bridge an IP address. This interface can then also be used "
@@ -1665,11 +1482,11 @@ msgstr ""
 " sind dieselben wie in :ref:`computers-ipv4` und :ref:`computers-ipv6` "
 "beschrieben."
 
-#: ../../computers/configure-hardware.rst:315
+#: ../../computers/configure-hardware.rst:233
 msgid "Configure bonding"
 msgstr "Konfiguration von Bonding"
 
-#: ../../computers/configure-hardware.rst:326
+#: ../../computers/configure-hardware.rst:244
 msgid ""
 "*Bonding* can be used to bundle two (or more) physical network cards in "
 "order to increase the performance or improve redundancy in failover "
@@ -1679,7 +1496,7 @@ msgstr ""
 "Erhöhung des Durchsatzes oder zur Verbesserung der Redundanz in "
 "Failoverszenarien gebündelt werden."
 
-#: ../../computers/configure-hardware.rst:329
+#: ../../computers/configure-hardware.rst:247
 msgid ""
 "In order to configure a bonding, ``Bonding`` must be selected as the "
 "*Interface type* under :guilabel:`Add`. The *Name of the bonding "
@@ -1690,7 +1507,7 @@ msgstr ""
 "*Name des neuen Bonding-Netzwerkgerätes* kann beliebig gewählt werden. "
 "Anschließend muss auf :guilabel:`Weiter` geklickt werden."
 
-#: ../../computers/configure-hardware.rst:333
+#: ../../computers/configure-hardware.rst:251
 msgid ""
 "The network cards which form part of the bonding interface are selected "
 "under *Bond slaves*. The network cards which should be given preference "
@@ -1701,7 +1518,7 @@ msgstr ""
 "*Bond primary* die Netzwerkkarten ausgewählt werden, die bevorzugt "
 "verwendet werden sollen."
 
-#: ../../computers/configure-hardware.rst:337
+#: ../../computers/configure-hardware.rst:255
 msgid ""
 "The *Mode* configures the distribution of the network cards within the "
 "bonding:"
@@ -1709,7 +1526,7 @@ msgstr ""
 "Der *Modus* konfiguriert die Verteilung der Netzwerkkarten innerhalb des "
 "Bondings:"
 
-#: ../../computers/configure-hardware.rst:339
+#: ../../computers/configure-hardware.rst:257
 msgid ""
 "``balance-rr (0)`` distributes the packets equally over the available "
 "network interfaces within the bonding one after the other. This increases"
@@ -1722,7 +1539,7 @@ msgstr ""
 " dieser Variante müssen die verwendeten Netzwerk-Switches *Link "
 "Aggregation* unterstützen."
 
-#: ../../computers/configure-hardware.rst:344
+#: ../../computers/configure-hardware.rst:262
 msgid ""
 "When ``active-backup (1)`` is used, only one network card is active for "
 "each bonding interface (by default this is the network interface "
@@ -1738,7 +1555,7 @@ msgstr ""
 "der weiteren Karten des Bondings umgeschaltet. Diese Variante erhöht die "
 "Ausfallsicherheit. Sie kann mit jedem Netzwerk-Switch verwendet werden."
 
-#: ../../computers/configure-hardware.rst:350
+#: ../../computers/configure-hardware.rst:268
 msgid ""
 "In addition, there are also a number of other bonding methods. These are "
 "generally only relevant for special cases and are described under `Linux "
@@ -1748,7 +1565,7 @@ msgstr ""
 "der Regel nur für Sonderfälle relevant und sind unter `Linux Ethernet "
 "Bonding Driver HOWTO <kernel-bonding_>`_ beschrieben."
 
-#: ../../computers/configure-hardware.rst:354
+#: ../../computers/configure-hardware.rst:272
 msgid ""
 "The Media Independent Interface (MII) of the network cards is used to "
 "detect failed network adapters. The *MII link monitoring frequency* "
@@ -1759,7 +1576,7 @@ msgstr ""
 " *MII link monitoring frequency* legt das Prüfintervall in Millisekunden "
 "fest."
 
-#: ../../computers/configure-hardware.rst:358
+#: ../../computers/configure-hardware.rst:276
 msgid ""
 "All other bonding parameters can be configured under *Additional bonding "
 "options*. This is only necessary in exceptional cases; an overview of the"
@@ -1771,7 +1588,7 @@ msgstr ""
 " Übersicht der möglichen Einstellungen findet sich in `Linux Ethernet "
 "Bonding Driver HOWTO <kernel-bonding_>`_."
 
-#: ../../computers/configure-hardware.rst:363
+#: ../../computers/configure-hardware.rst:281
 msgid ""
 "Clicking on :guilabel:`Next` allows to optionally assign the bonding "
 "interface an IP address. If one of the existing network cards which form "
@@ -1786,11 +1603,11 @@ msgstr ""
 "Einstellungsmöglichkeiten sind dieselben wie in :ref:`computers-ipv4` und"
 " :ref:`computers-ipv6` beschrieben."
 
-#: ../../computers/configure-hardware.rst:372
+#: ../../computers/configure-hardware.rst:290
 msgid "Configure VLAN"
 msgstr "Konfiguration VLAN"
 
-#: ../../computers/configure-hardware.rst:378
+#: ../../computers/configure-hardware.rst:296
 msgid ""
 "VLANs can be used to separate the network traffic in a physical network "
 "logically over one or more virtual subnetworks. Each of these virtual "
@@ -1810,7 +1627,7 @@ msgstr ""
 "Endgeräte zu den VLANs erfolgt durch Konfiguration auf den verwendeten "
 "Switches. Die Netzwerk-Switches müssen 802.1q VLANs unterstützen."
 
-#: ../../computers/configure-hardware.rst:386
+#: ../../computers/configure-hardware.rst:304
 msgid ""
 "A distinction is made between two types of connections between network "
 "cards:"
@@ -1818,7 +1635,7 @@ msgstr ""
 "Es werden zwei Typen von Verbindungen zwischen Netzwerkkarten "
 "unterschieden:"
 
-#: ../../computers/configure-hardware.rst:388
+#: ../../computers/configure-hardware.rst:306
 msgid ""
 "A connection only transports packets from a specific VLAN. In this case, "
 "untagged data packets are transmitted."
@@ -1826,7 +1643,7 @@ msgstr ""
 "Eine Verbindung transportiert nur Pakete eines spezifischen VLANs. In "
 "diesem Fall werden die Datenpakete ungetagged übertragen."
 
-#: ../../computers/configure-hardware.rst:391
+#: ../../computers/configure-hardware.rst:309
 msgid ""
 "This is typically the case if only one individual end device is connected"
 " via this network connection."
@@ -1834,7 +1651,7 @@ msgstr ""
 "Dies ist typischerweise der Fall, wenn nur ein einzelnes Endgerät über "
 "diese Netzwerkverbindung angebunden wird."
 
-#: ../../computers/configure-hardware.rst:394
+#: ../../computers/configure-hardware.rst:312
 msgid ""
 "A connection transports packets from several VLANs. This is also referred"
 " to as a trunk link. In this case, each packet is assigned to a VLAN "
@@ -1849,13 +1666,13 @@ msgstr ""
 "anhand der VLAN-IDs die Pakete zu filtern und die VLAN-IDs hinzuzufügen "
 "und zu entfernen."
 
-#: ../../computers/configure-hardware.rst:400
+#: ../../computers/configure-hardware.rst:318
 msgid "This type of connection is primarily used between switches/servers."
 msgstr ""
 "Diese Verbindungsart wird vornehmlich zwischen Switches und Servern "
 "eingesetzt."
 
-#: ../../computers/configure-hardware.rst:402
+#: ../../computers/configure-hardware.rst:320
 msgid ""
 "Some switches also allow the sending of packets with and without VLAN "
 "tags over a shared connection, but this is not described in more detail "
@@ -1865,7 +1682,7 @@ msgstr ""
 "gemeinsame Verbindung zu schicken, darauf wird hier aber nicht weiter "
 "eingegangen."
 
-#: ../../computers/configure-hardware.rst:405
+#: ../../computers/configure-hardware.rst:323
 msgid ""
 "When configuring a VLAN in the UMC module :guilabel:`Network settings` it"
 " is possible to configure for a computer which VLANs it wants to "
@@ -1879,7 +1696,7 @@ msgstr ""
 "Webserver, der sowohl für die Mitarbeiter, als auch für die Benutzer des "
 "Gastnetzes verfügbar sein soll."
 
-#: ../../computers/configure-hardware.rst:410
+#: ../../computers/configure-hardware.rst:328
 msgid ""
 "In order to configure a VLAN, ``Virtual LAN`` must be selected as the "
 "*Interface type* under :guilabel:`Add`. The network interface for which "
@@ -1894,7 +1711,7 @@ msgstr ""
 "eindeutige Bezeichner für das VLAN. Gültige Werte sind 1 bis 4095. "
 "Anschließend muss auf :guilabel:`Weiter` geklickt werden."
 
-#: ../../computers/configure-hardware.rst:415
+#: ../../computers/configure-hardware.rst:333
 msgid ""
 "Clicking on :guilabel:`Next` allows to optionally assign the VLAN "
 "interface an IP address. The options are the same as described in :ref"
@@ -1907,11 +1724,11 @@ msgstr ""
 "der Vergabe einer IP-Adresse muss darauf geachtet werden, dass die "
 "Adresse zum zugeordneten VLAN-Adressbereich passt."
 
-#: ../../computers/configure-hardware.rst:423
+#: ../../computers/configure-hardware.rst:341
 msgid "Proxy access configuration"
 msgstr "Konfiguration des Proxyzugriffs"
 
-#: ../../computers/configure-hardware.rst:425
+#: ../../computers/configure-hardware.rst:343
 msgid ""
 "The majority of the command line tools which access web servers (e.g., "
 ":command:`wget`, :command:`elinks` or :command:`curl`) check whether the "
@@ -1925,7 +1742,7 @@ msgstr ""
 " gesetzt sind. Ist dies der Fall, werden automatisch die in diesen "
 "Variablen eingestellte Proxy-Server verwendet."
 
-#: ../../computers/configure-hardware.rst:430
+#: ../../computers/configure-hardware.rst:348
 msgid ""
 "The |UCSUCRV| :envvar:`proxy/http` and :envvar:`proxy/https` can also be "
 "used to activate the setting of these environment variables through an "
@@ -1935,7 +1752,7 @@ msgstr ""
 "kann das Setzen dieser Umgebungsvariablen durch einen Eintrag in "
 ":file:`/etc/profile` aktiviert werden."
 
-#: ../../computers/configure-hardware.rst:433
+#: ../../computers/configure-hardware.rst:351
 #, python-brace-format
 msgid ""
 "The proxy URL must be specified for this, for example "
@@ -1951,7 +1768,7 @@ msgstr ""
 "Authentifizierung, so können die Benutzerinformationen in der Form "
 ":samp:`http://{username}:{password}@192.0.2.100` übergeben werden."
 
-#: ../../computers/configure-hardware.rst:438
+#: ../../computers/configure-hardware.rst:356
 msgid ""
 "The environment variable is not adopted for sessions currently opened. A "
 "new login is required for the change to be activated."
@@ -1960,7 +1777,7 @@ msgstr ""
 "übernommen. Damit die Änderung aktiv wird, muss eine Neuanmeldung "
 "erfolgen."
 
-#: ../../computers/configure-hardware.rst:441
+#: ../../computers/configure-hardware.rst:359
 msgid ""
 "The Univention tools for software updates also support operation via a "
 "proxy and query the |UCSUCR| variable."
@@ -1968,7 +1785,7 @@ msgstr ""
 "Die UCS-Programme zur Paketverwaltung unterstützen ebenfalls den Betrieb "
 "über einen Proxy und lesen die |UCSUCR|-Variable direkt aus."
 
-#: ../../computers/configure-hardware.rst:444
+#: ../../computers/configure-hardware.rst:362
 msgid ""
 "Individual domains can be excluded from use by the proxy by including "
 "them separated by commas in the |UCSUCRV| :envvar:`proxy/no_proxy`. "
@@ -1981,11 +1798,11 @@ msgstr ""
 "Ausnahme für ``software-univention.de`` wirkt sich also auch auf "
 "``updates.software-univention.de`` aus."
 
-#: ../../computers/configure-hardware.rst:452
+#: ../../computers/configure-hardware.rst:370
 msgid "Mounting NFS shares"
 msgstr "Einbinden von NFS-Freigaben"
 
-#: ../../computers/configure-hardware.rst:454
+#: ../../computers/configure-hardware.rst:372
 msgid ""
 "The *NFS mounts* policy of the UMC computer management can be used to "
 "configure NFS shares, which are mounted on the system. There is a *NFS "
@@ -1997,16 +1814,16 @@ msgstr ""
 "System gemountet werden. Zur Auswahl steht eine *NFS-Freigabe*, die unter"
 " dem in *Mount point* angegebenen Dateipfad eingehängt wird."
 
-#: ../../computers/configure-hardware.rst:461
-#: ../../computers/configure-hardware.rst:464
+#: ../../computers/configure-hardware.rst:379
+#: ../../computers/configure-hardware.rst:382
 msgid "Mounting a NFS share"
 msgstr "Einbinden einer NFS-Freigabe"
 
-#: ../../computers/configure-hardware.rst:469
+#: ../../computers/configure-hardware.rst:387
 msgid "Collection of list of supported hardware"
 msgstr "Erfassung von unterstützter Hardware"
 
-#: ../../computers/configure-hardware.rst:471
+#: ../../computers/configure-hardware.rst:389
 msgid ""
 "Univention collects information about hardware which is compatible with "
 "UCS and in use by customers. The information processed for this is "
@@ -2016,7 +1833,7 @@ msgstr ""
 "und bei Kunden im Einsatz ist. Die hierbei verarbeiteten Informationen "
 "werden über das UMC-Modul :guilabel:`Hardwareinformationen` erfasst."
 
-#: ../../computers/configure-hardware.rst:475
+#: ../../computers/configure-hardware.rst:393
 msgid ""
 "All files are forwarded to Univention anonymously and only transferred "
 "once permission has been received from the user."
@@ -2024,7 +1841,7 @@ msgstr ""
 "Alle Daten werden dabei anonymisiert an Univention weitergeleitet und "
 "erst nach Benutzereinwilligung übermittelt."
 
-#: ../../computers/configure-hardware.rst:478
+#: ../../computers/configure-hardware.rst:396
 msgid ""
 "The start dialogue contains the entry fields *Manufacturer* and *Model*, "
 "which must be completed with the values determined from the DMI "
@@ -2036,7 +1853,7 @@ msgstr ""
 "vorausgefüllt sind. Die Felder können auch angepasst und ein zusätzlicher"
 " *Kommentar* angegeben werden."
 
-#: ../../computers/configure-hardware.rst:483
+#: ../../computers/configure-hardware.rst:401
 msgid ""
 "If the hardware information is transferred as part of a support request, "
 "the :guilabel:`This is related to a support case` option should be "
@@ -2049,7 +1866,7 @@ msgstr ""
 "Ticketnummer angegeben werden, die die Zuordnung vereinfacht und eine "
 "schnellere Bearbeitung ermöglicht."
 
-#: ../../computers/configure-hardware.rst:488
+#: ../../computers/configure-hardware.rst:406
 msgid ""
 "Clicking on :guilabel:`Next` offers an overview of the transferred "
 "hardware information. In addition, a compressed TAR archive is created, "
@@ -2062,7 +1879,7 @@ msgstr ""
 "verwendeten Hardware-Komponenten enthält und über :guilabel:`Archiv mit "
 "den Hardwareinformationen` heruntergeladen werden kann."
 
-#: ../../computers/configure-hardware.rst:493
+#: ../../computers/configure-hardware.rst:411
 msgid ""
 "Clicking on :guilabel:`Next` again allows you to select the way the data "
 "are transferred to Univention. :guilabel:`Upload` transmits the data via "
@@ -3521,4 +3338,350 @@ msgid ""
 msgstr ""
 "Auf den Ubuntu-Systemen müssen einige Konfigurationsanpassungen "
 "vorgenommen werden, die in :cite:t:`ext-doc-domain` beschrieben sind."
+
+#~ msgid ""
+#~ "The standard kernel in UCS 5.0 is"
+#~ " based on the Linux kernel 4.19. "
+#~ "In principle, there are three different"
+#~ " types of kernel packages:"
+#~ msgstr ""
+#~ "Der Standard-Kernel in UCS 5.0 "
+#~ "basiert auf dem Linux-Kernel 4.19.  "
+#~ "Prinzipiell sind drei verschiedene Arten "
+#~ "von Kernel-Paketen zu unterscheiden:"
+
+#~ msgid ""
+#~ "A *kernel image package* provides an "
+#~ "executable kernel which can be installed"
+#~ " and started."
+#~ msgstr ""
+#~ "Ein *Kernel-Image-Paket* stellt einen"
+#~ " lauffähigen Kernel bereit, der installiert"
+#~ " und gestartet werden kann."
+
+#~ msgid ""
+#~ "A *kernel source package* provides the"
+#~ " source code for a kernel. From "
+#~ "this source, a tailor-made kernel "
+#~ "can be created, and functions can "
+#~ "be activated or deactivated."
+#~ msgstr ""
+#~ "Ein *Kernel-Source-Paket* stellt den "
+#~ "Quellcode für einen Kernel bereit. Aus"
+#~ " diesem kann beispielsweise ein angepasster"
+#~ " Kernel erstellt werden, indem Funktionen"
+#~ " aktiviert oder deaktiviert werden können."
+
+#~ msgid ""
+#~ "A *kernel header package* provides "
+#~ "interface information which is required "
+#~ "by external packages if these have "
+#~ "to access kernel functions. This "
+#~ "information is usually necessary for "
+#~ "compiling external kernel drivers."
+#~ msgstr ""
+#~ "Ein *Kernel-Header-Paket* stellt "
+#~ "Schnittstellen-Informationen bereit, die von "
+#~ "externen Paketen benötigt werden, wenn "
+#~ "diese auf Kernel-Funktionen zugreifen "
+#~ "müssen. Sie werden typischerweise zum "
+#~ "Übersetzen externer Kernel-Treiber benötigt."
+
+#~ msgid ""
+#~ "Normally, the operation of a UCS "
+#~ "system only requires the installation of"
+#~ " one kernel image package."
+#~ msgstr ""
+#~ "Im Regelfall ist für den Betrieb "
+#~ "eines UCS-Systems nur die Installation"
+#~ " eines Kernel-Image-Paketes notwendig."
+
+#~ msgid ""
+#~ "Several kernel versions can be installed"
+#~ " in parallel. This makes sure that"
+#~ " there is always an older version "
+#~ "available to which can be reverted "
+#~ "in case of an error. So-called "
+#~ "meta packages are available which always"
+#~ " refer to the kernel version "
+#~ "currently recommended for UCS. In case"
+#~ " of an update, the new kernel "
+#~ "version will be installed, making it "
+#~ "possible to keep the system up to"
+#~ " date at any time."
+#~ msgstr ""
+#~ "Mehrere Kernel-Varianten können parallel "
+#~ "installiert sein. Dies stellt sicher, "
+#~ "dass im Fehlerfall immer auf eine "
+#~ "ältere Variante zurückgegriffen werden kann."
+#~ " Um ein System trotzdem immer auf "
+#~ "dem jeweils aktuellen Stand halten zu"
+#~ " können, werden sogenannte Meta-Pakete "
+#~ "bereit gestellt, die immer auf die "
+#~ "aktuell für UCS empfohlene Kernel-"
+#~ "Version verweisen und diese im "
+#~ "Update-Fall jeweils nachinstallieren."
+
+#~ msgid ""
+#~ "The boot process occurs in two "
+#~ "steps using an initial RAM disk "
+#~ "(*initrd* for short). This is composed"
+#~ " of an archive with further drivers"
+#~ " and programs."
+#~ msgstr ""
+#~ "Der Boot-Prozess erfolgt zweistufig "
+#~ "unter Verwendung einer Initial RAM Disk"
+#~ " (kurz *initrd*). Diese besteht aus "
+#~ "einem Archiv mit weiteren Treibern und"
+#~ " Programmen."
+
+#~ msgid ""
+#~ "The GRUB boot manager (see :ref:`grub`)"
+#~ " loads the kernel and the *initrd*"
+#~ " into the system memory, where the"
+#~ " *initrd* archive is extracted and "
+#~ "mounted as a temporary root file "
+#~ "system. The real root file system "
+#~ "is then mounted from this, before "
+#~ "the temporary archive is removed and "
+#~ "the system start implemented."
+#~ msgstr ""
+#~ "Der Boot-Manager GRUB (siehe "
+#~ ":ref:`grub`) lädt den Kernel und die "
+#~ "*initrd* in den Arbeitsspeicher, wo das"
+#~ " *initrd*-Archiv entpackt und als "
+#~ "temporäres Root-Dateisystem gemountet wird."
+#~ " Aus diesem wird dann das "
+#~ "tatsächliche Root-Dateisystem eingebunden, "
+#~ "woraufhin abschließend das temporäre Archiv"
+#~ " wieder entfernt und der Systemstart "
+#~ "eingeleitet wird."
+
+#~ msgid ""
+#~ "The drivers to be used are "
+#~ "recognized automatically during system start"
+#~ " and loaded via the :program:`udev` "
+#~ "device manager. At this point, the "
+#~ "necessary device links are also created"
+#~ " under :file:`/dev/`. If drivers are "
+#~ "not recognized (which can occur if "
+#~ "no respective hardware IDs are "
+#~ "registered or hardware is employed which"
+#~ " cannot be recognized automatically, e.g.,"
+#~ " ISA boards), kernel modules to be"
+#~ " loaded can be added via |UCSUCRV|"
+#~ " :envvar:`kernel/modules`. If more than one"
+#~ " kernel module is to be loaded, "
+#~ "these must be separated by a "
+#~ "semicolon. The |UCSUCRV| :envvar:`kernel/blacklist`"
+#~ " can be used to configure a "
+#~ "list of one or more kernel modules"
+#~ " for which automatic loading should "
+#~ "be prevented. Multiple entries must also"
+#~ " be separated by a semicolon."
+#~ msgstr ""
+#~ "Die zu verwendenden Treiber werden beim"
+#~ " Systemstart automatisch erkannt und durch"
+#~ " den Device Manager :program:`udev` "
+#~ "geladen.  Dabei werden außerdem die "
+#~ "notwendigen System-Verknüpfungen unter "
+#~ ":file:`/dev/` angelegt. Wenn Treiber nicht "
+#~ "erkannt werden (was vorkommen kann, wenn"
+#~ " keine entsprechenden Hardware-IDs "
+#~ "registriert sind oder Hardware verwendet "
+#~ "wird, die nicht automatisch erkannt "
+#~ "werden kann, etwa ISA-Steckkarten), so"
+#~ " können zu ladende Kernel-Module "
+#~ "durch die |UCSUCRV| :envvar:`kernel/modules` "
+#~ "hinzugefügt werden. Soll mehr als ein"
+#~ " Kernel-Modul geladen werden, so "
+#~ "müssen diese durch ein Semikolon "
+#~ "voneinander getrennt werden. Mit der "
+#~ "|UCSUCRV| :envvar:`kernel/blacklist` kann eine "
+#~ "Liste von einem oder mehreren Kernel-"
+#~ "Modulen konfiguriert werden, für die das"
+#~ " automatische Laden verhindert wird. "
+#~ "Mehrere Einträge müssen ebenfalls durch "
+#~ "ein Semikolon getrennt werden."
+
+#~ msgid ""
+#~ "Unlike other operating systems, the "
+#~ "Linux kernel (with very few exceptions)"
+#~ " provides all drivers for hardware "
+#~ "components from one source. For this "
+#~ "reason, it is not normally necessary "
+#~ "to install drivers from external sources"
+#~ " subsequently."
+#~ msgstr ""
+#~ "Im Gegensatz zu anderen Betriebssystemen "
+#~ "liefert der Linux-Kernel (von wenigen"
+#~ " Ausnahmen abgesehen) alle Treiber für "
+#~ "Komponenten aus einer Hand. Im Regelfall"
+#~ " ist es deshalb nicht notwendig "
+#~ "Treiber aus externen Quellen "
+#~ "nachzuinstallieren."
+
+#~ msgid ""
+#~ "However, if external drivers or kernel"
+#~ " modules are required, they can be"
+#~ " integrated via the DKMS framework "
+#~ "(Dynamic Kernel Module Support). This "
+#~ "provides a standardized interface for "
+#~ "kernel sources, which are then built "
+#~ "automatically for every installed kernel "
+#~ "(insofar as the source package is "
+#~ "compatible with the respective kernel). "
+#~ "For this to happen, the kernel "
+#~ "header package :program:`linux-headers-amd64`"
+#~ " must be installed in addition to "
+#~ "the :program:`dkms` package. Please note "
+#~ "that not all the external kernel "
+#~ "modules are compatible with all kernels."
+#~ msgstr ""
+#~ "Wenn doch externe Treiber oder "
+#~ "Kernelmodule benötigt werden, können diese "
+#~ "über *Dynamic Kernel Module Support* "
+#~ "(DKMS) eingebunden werden. Es stellt "
+#~ "eine standardisierte Schnittstelle für "
+#~ "Kernelquellen bereit und erlaubt es, "
+#~ "Module automatisch für jeden installierten "
+#~ "Kernel zu übersetzen. Dazu müssen neben"
+#~ " dem Paket :program:`dkms` auch die "
+#~ "Kernel-Header-Pakete :program:`linux-headers-"
+#~ "amd64` für die gewünschten Kernel "
+#~ "installiert werden. Zu beachten ist, "
+#~ "dass nicht alle externen Kernelmodule "
+#~ "mit allen Kernel kompatibel sind."
+
+#~ msgid ""
+#~ "In |UCSUCS| GNU GRUB 2 is used "
+#~ "as the boot manager. GRUB provides "
+#~ "a menu which allows the selection "
+#~ "of a Linux kernel or another "
+#~ "operating system to be booted. GRUB "
+#~ "can also access file systems directly"
+#~ " and can thus, for example, load "
+#~ "another kernel in case of an "
+#~ "error."
+#~ msgstr ""
+#~ "Als Boot-Manager wird in |UCSUCS| "
+#~ "GNU GRUB 2 verwendet. GRUB stellt "
+#~ "ein Auswahlmenü bereit, aus dem eine "
+#~ "zu bootende Linux-Kernel-Variante oder"
+#~ " ein weiteres Betriebssystem ausgewählt "
+#~ "werden kann. GRUB kann auch direkt "
+#~ "auf Dateisysteme zugreifen, so dass im"
+#~ " Fehlerfall etwa ein abweichender Kernel"
+#~ " geladen werden kann."
+
+#~ msgid "GRUB menu"
+#~ msgstr "GRUB-Auswahlmenü"
+
+#~ msgid ""
+#~ "GRUB gets loaded in a two-step "
+#~ "procedure; in the Master Boot Record "
+#~ "of the hard drive, the Stage 1 "
+#~ "loader is written which refers to "
+#~ "the data of Stage 2, which in "
+#~ "turn manages the rest of the boot"
+#~ " procedure."
+#~ msgstr ""
+#~ "GRUB wird in einem zweistufigen "
+#~ "Verfahren geladen: in den Master Boot"
+#~ " Record der Festplatte wird der Stage"
+#~ " 1-Loader geschrieben, der auf die "
+#~ "Daten der Stage 2 verweist, welche "
+#~ "den Großteil des übrigen Boot-Vorgangs"
+#~ " übernimmt."
+
+#~ msgid ""
+#~ "The selection of kernels to be "
+#~ "started in the boot menu is stored"
+#~ " in the file :file:`/boot/grub/grub.cfg`. "
+#~ "This file is generated automatically; "
+#~ "all installed kernel packages are "
+#~ "available for selection. The memory test"
+#~ " program :command:`Memtest86+` can be "
+#~ "started by selecting the option "
+#~ ":guilabel:`Memory test` and performs a "
+#~ "consistency check for the main memory."
+#~ msgstr ""
+#~ "Die Auswahl der zu startenden Kernel "
+#~ "im Boot-Menü wird in der Datei "
+#~ ":file:`/boot/grub/grub.cfg` abgelegt. Diese Datei"
+#~ " wird automatisch generiert, es stehen "
+#~ "alle installierten Kernel-Pakete zur "
+#~ "Auswahl. Durch Auswahl der Option "
+#~ ":guilabel:`Memory test` kann das Speicher-"
+#~ "Testprogramm :command:`Memtest86+` gestartet werden,"
+#~ " das Konsistenzprüfungen auf dem "
+#~ "Arbeitsspeicher durchführt."
+
+#~ msgid ""
+#~ "There is a five second waiting "
+#~ "period during which the kernel to "
+#~ "be booted can be selected. This "
+#~ "delay can be changed via the "
+#~ "|UCSUCRV| :envvar:`grub/timeout`."
+#~ msgstr ""
+#~ "Standardmäßig wird fünf Sekunden auf die"
+#~ " Auswahl des zu bootenden Kernels "
+#~ "gewartet. Durch die |UCSUCRV| "
+#~ ":envvar:`grub/timeout` kann ein abweichender "
+#~ "Wert in Sekunden konfiguriert werden."
+
+#~ msgid ""
+#~ "By default a screen size of "
+#~ "``800x600`` pixels and 16 Bit color "
+#~ "depth is preset. A different value "
+#~ "can be set via the |UCSUCRV| "
+#~ ":envvar:`grub/gfxmode`. Only resolutions are "
+#~ "supported which can be set via "
+#~ "VESA BIOS extensions. A list of "
+#~ "available modes can be found in "
+#~ "`VESA BIOS Extensions <w-vesa-bios-"
+#~ "extensions_>`_. The input must be "
+#~ "specified in the format "
+#~ ":samp:`{HORIZONTAL}x{VERTICAL}@{COLOURDEPTHBIT}`, so for"
+#~ " example ``1024x768@16``."
+#~ msgstr ""
+#~ "In der Grundeinstellung wird in einen"
+#~ " ``800x600`` Pixel großen Bildschirm unter"
+#~ " 16 Bit Farbtiefe gewechselt. Durch "
+#~ "die |UCSUCRV| :envvar:`grub/gfxmode` kann ein"
+#~ " anderer Modus ausgewählt werden. Es "
+#~ "werden nur Auflösungen unterstützt, die "
+#~ "über VESA BIOS Extentions gesetzt werden"
+#~ " können. Eine Liste der verfügbaren "
+#~ "Modi findet sich unter `VESA BIOS "
+#~ "Extensions <w-vesa-bios-extentions_>`_. Die"
+#~ " Eingabe erfolgt im Format "
+#~ ":samp:`{HORIZONTAL}x{VERTIKAL}@{FARBTIEFEBIT}`, also z.B."
+#~ " ``1024x768@16``."
+
+#~ msgid ""
+#~ "Kernel options for the started Linux "
+#~ "kernel can be passed with the "
+#~ "|UCSUCRV| :envvar:`grub/append`. |UCSUCRV| "
+#~ ":envvar:`grub/xenhopt` can be used to "
+#~ "pass options to the Xen hypervisor."
+#~ msgstr ""
+#~ "Kernel-Optionen für die gestarteten "
+#~ "Linux-Kernel können mit der |UCSUCRV| "
+#~ ":envvar:`grub/append` übergeben werden. Mit "
+#~ "der :envvar:`grub/xenhopt` können Optionen an"
+#~ " den Xen-Hypervisor übergeben werden."
+
+#~ msgid ""
+#~ "The graphic representation of the boot"
+#~ " procedure - the so-called splash "
+#~ "screen - can be deactivated by "
+#~ "setting |UCSUCRV| :envvar:`grub/bootsplash` to "
+#~ "``nosplash``."
+#~ msgstr ""
+#~ "Die grafische Darstellung während des "
+#~ "Bootvorgangs - der sogenannte Splash-"
+#~ "Screen - kann durch Setzen der "
+#~ "|UCSUCRV| :envvar:`grub/bootsplash` auf ``nosplash``"
+#~ " deaktiviert werden."
 
