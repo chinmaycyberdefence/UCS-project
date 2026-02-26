@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: Univention Corporate Server - Manual for users and "
 "administrators\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-19 09:57+0000\n"
-"PO-Revision-Date: 2022-06-14 15:33+0200\n"
+"POT-Creation-Date: 2026-02-26 17:18+0000\n"
+"PO-Revision-Date: 2026-02-26 18:20+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -15,13 +15,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.16.0\n"
+"Generated-By: Babel 2.18.0\n"
 
-#: ../../software/app-center.rst:8
+#: ../../software/app-center.rst:7
 msgid "Univention App Center"
 msgstr "Univention App Center"
 
-#: ../../software/app-center.rst:10
+#: ../../software/app-center.rst:9
 msgid ""
 "The Univention App Center allows simple integration of software "
 "components in a UCS domain. The applications are provided both by third "
@@ -35,11 +35,11 @@ msgstr ""
 "bereitgestellt. Die Software-Pflege und der Support für die Applikationen"
 " erfolgt durch den jeweiligen Hersteller."
 
-#: ../../software/app-center.rst:20
+#: ../../software/app-center.rst:16 ../../software/app-center.rst:19
 msgid "Overview of applications available in the App Center"
 msgstr "Überblick der verfügbaren Applikationen im App Center"
 
-#: ../../software/app-center.rst:22
+#: ../../software/app-center.rst:21
 msgid ""
 "The Univention App Center can be opened via the UMC module :guilabel:`App"
 " Center`. It shows by default all installed as well as available software"
@@ -63,7 +63,7 @@ msgstr ""
 "dann die *Recommended Apps* anzuzeigen, genügt die Aktivierung des "
 "entsprechenden Filters."
 
-#: ../../software/app-center.rst:32
+#: ../../software/app-center.rst:31
 msgid ""
 "If you click on one of the displayed applications, further details on it "
 "are shown, for example description, manufacturer, contact information and"
@@ -87,11 +87,11 @@ msgstr ""
 "Applikationen wird die Kontaktaufnahme mit dem Hersteller der Applikation"
 " über die unter *Kontakt* angezeigte E-Mail-Adresse empfohlen."
 
-#: ../../software/app-center.rst:47
+#: ../../software/app-center.rst:43 ../../software/app-center.rst:46
 msgid "Details for an application in the App Center"
 msgstr "Details einer Applikation im App Center"
 
-#: ../../software/app-center.rst:49
+#: ../../software/app-center.rst:48
 msgid ""
 "Some applications may not be compatible with other software packages from"
 " UCS. For instance, most groupware packages require the UCS mail stack to"
@@ -108,7 +108,7 @@ msgstr ""
 "können. Die Installation dieser Pakete wird dann zurückgehalten, bis die "
 "Konflikte beseitigt sind."
 
-#: ../../software/app-center.rst:56
+#: ../../software/app-center.rst:55
 msgid ""
 "Some components integrate packages that need to be installed on the "
 "|UCSPRIMARYDN| (usually LDAP schema extensions or new modules for the UCS"
@@ -127,7 +127,7 @@ msgstr ""
 "UCS Systeme in der Domäne vorhanden sind, kann ausgewählt werden, auf "
 "welchem der Systeme die Applikation installiert werden soll."
 
-#: ../../software/app-center.rst:64
+#: ../../software/app-center.rst:63
 msgid ""
 "Some applications use the container technology :program:`Docker`. In "
 "these cases, the application (and its direct environment) is encapsulated"
@@ -139,7 +139,7 @@ msgstr ""
 "gekapselt und die Sicherheit sowie die Kompatibilität von Applikationen "
 "untereinander erhöht."
 
-#: ../../software/app-center.rst:69
+#: ../../software/app-center.rst:68
 msgid ""
 "From a technical perspective, the app is started as Docker container and "
 "joined into the UCS domain as |UCSMANAGEDNODE|. A corresponding computer "
@@ -149,7 +149,7 @@ msgstr ""
 "|UCSMANAGEDNODE| in die UCS Domäne gejoint. Für den |UCSMANAGEDNODE| wird"
 " im LDAP ein zugehöriges Rechner-Objekt angelegt."
 
-#: ../../software/app-center.rst:73
+#: ../../software/app-center.rst:72
 msgid ""
 "On the network side, the container can only be reached from the computer "
 "on which the app is installed. The app can, however, open certain ports, "
@@ -163,7 +163,7 @@ msgstr ""
 " Die Firewall von UCS wird entsprechend automatisch konfiguriert, damit "
 "der Zugriff auf die Ports möglich ist."
 
-#: ../../software/app-center.rst:78
+#: ../../software/app-center.rst:77
 msgid ""
 "If a command line is required in the app's environment, the first step is"
 " to switch to the container. This can be done by running the following "
@@ -174,11 +174,11 @@ msgstr ""
 "in den Container gewechselt werden. Dazu kann folgender Befehl ausgeführt"
 " werden (hier am Beispiel der fiktiven App :program:`demo-docker-app`):"
 
-#: ../../software/app-center.rst:83
+#: ../../software/app-center.rst:82
 msgid "$ univention-app shell demo-docker-app"
 msgstr "$ univention-app shell demo-docker-app"
 
-#: ../../software/app-center.rst:88
+#: ../../software/app-center.rst:87
 msgid ""
 "Docker apps can be further configured via the UMC module. The app can be "
 "started and stopped and the *autostart* option be set:"
@@ -186,11 +186,11 @@ msgstr ""
 "Docker Apps lassen sich über das UMC-Modul weiter konfigurieren. Die App "
 "kann gestartet und gestoppt, sowie die *Autostart*-Option gesetzt werden:"
 
-#: ../../software/app-center.rst:92
+#: ../../software/app-center.rst:90
 msgid "Started automatically"
 msgstr "Automatisch gestartet"
 
-#: ../../software/app-center.rst:92
+#: ../../software/app-center.rst:91
 msgid ""
 "ensures that the app is started automatically when the server is started "
 "up."
@@ -198,11 +198,11 @@ msgstr ""
 "sorgt dafür, dass die App automatisch beim Hochfahren des Servers "
 "gestartet wird."
 
-#: ../../software/app-center.rst:96
+#: ../../software/app-center.rst:93
 msgid "Started manually"
 msgstr "Manuell gestartet"
 
-#: ../../software/app-center.rst:95
+#: ../../software/app-center.rst:94
 msgid ""
 "prevents the app from starting automatically, but it can be started via "
 "the UMC module."
@@ -210,11 +210,11 @@ msgstr ""
 "verhindert den automatischen Start der App, sie kann aber über das UMC-"
 "Modul gestartet werden."
 
-#: ../../software/app-center.rst:100
+#: ../../software/app-center.rst:97
 msgid "Starting is prevented"
 msgstr "Start wird verhindert"
 
-#: ../../software/app-center.rst:99
+#: ../../software/app-center.rst:98
 msgid ""
 "prevents the app from starting at any time; it cannot even be started via"
 " the UMC module."
@@ -222,7 +222,7 @@ msgstr ""
 "unterbindet grundsätzlich den Start der App; sie kann dann auch nicht "
 "über das UMC-Modul gestartet werden."
 
-#: ../../software/app-center.rst:102
+#: ../../software/app-center.rst:101
 msgid ""
 "In addition, apps can also be adjusted using additional parameters. The "
 "menu for doing so can be opened using the :guilabel:`App Settings` button"
@@ -232,11 +232,11 @@ msgstr ""
 "werden.  Das Menü dafür ist über den Button :guilabel:`App-Einstellungen`"
 " einer installierten App zu erreichen."
 
-#: ../../software/app-center.rst:111
+#: ../../software/app-center.rst:107 ../../software/app-center.rst:110
 msgid "Setting of an application in the App Center"
 msgstr "Einstellungen einer Applikation im App Center"
 
-#: ../../software/app-center.rst:113
+#: ../../software/app-center.rst:112
 msgid ""
 "After its installation, one or several new options are shown when "
 "clicking on the icon of an application:"
@@ -244,19 +244,19 @@ msgstr ""
 "Nach der Installation einer Applikation werden beim Klick auf das Icon "
 "einer Applikation eine oder mehrere neue Optionen angezeigt:"
 
-#: ../../software/app-center.rst:117 ../../software/further-software.rst:83
+#: ../../software/app-center.rst:115 ../../software/further-software.rst:81
 msgid "Uninstall"
 msgstr "Deinstallieren"
 
-#: ../../software/app-center.rst:117
+#: ../../software/app-center.rst:116
 msgid "removes an application."
 msgstr "entfernt eine Applikation."
 
-#: ../../software/app-center.rst:122
+#: ../../software/app-center.rst:118
 msgid "Open"
 msgstr "Öffnen"
 
-#: ../../software/app-center.rst:120
+#: ../../software/app-center.rst:119
 msgid ""
 "refers you to a website or a UMC module with which you can further "
 "configure or use the installed application. This option is not displayed "
@@ -267,7 +267,7 @@ msgstr ""
 "Applikationen ohne Webinterface oder UMC-Modul wird die Option nicht "
 "angezeigt."
 
-#: ../../software/app-center.rst:124
+#: ../../software/app-center.rst:123
 msgid ""
 "Updates for applications are published independently of the |UCSUCS| "
 "release cycles. If a new version of an application is available, the "
@@ -282,7 +282,7 @@ msgstr ""
 "sind, wird außerdem im UMC-Modul :guilabel:`Software-Aktualisierung` ein "
 "entsprechender Hinweis ausgegeben."
 
-#: ../../software/app-center.rst:130
+#: ../../software/app-center.rst:129
 msgid ""
 "Installations and the removal of packages are documented in the "
 ":file:`/var/log/univention/management-console-module-appcenter.log` log "
@@ -292,11 +292,11 @@ msgstr ""
 ":file:`/var/log/univention/management-console-module-appcenter.log` "
 "protokolliert."
 
-#: ../../software/further-software.rst:8
+#: ../../software/further-software.rst:7
 msgid "Installation of further software"
 msgstr "Installation weiterer Software"
 
-#: ../../software/further-software.rst:10
+#: ../../software/further-software.rst:9
 msgid ""
 "The initial selection of the software components of a UCS system is "
 "performed within the scope of the installation. The software components "
@@ -322,7 +322,7 @@ msgstr ""
 "Paketabhängigkeiten. Alle Softwarekomponenten werden aus einem Repository"
 " geladen (siehe :ref:`software-config-repo`)."
 
-#: ../../software/further-software.rst:21
+#: ../../software/further-software.rst:20
 msgid ""
 "Software which is not available in the Debian package format should be "
 "installed into the :file:`/opt/` or :file:`/usr/local/` directories. "
@@ -334,7 +334,7 @@ msgstr ""
 "UCS-Pakete nutzen diese Verzeichnisse nicht, so dass eine saubere "
 "Trennung von UCS- und Fremdsoftware gewährleistet ist."
 
-#: ../../software/further-software.rst:26
+#: ../../software/further-software.rst:25
 msgid ""
 "There are several possibilities for installing further packages "
 "subsequently on an installed system, as the following sections describe."
@@ -342,11 +342,11 @@ msgstr ""
 "Um auf einem bereits installierten System nachträglich weitere Pakete zu "
 "installieren, stehen mehrere Möglichkeiten zur Verfügung."
 
-#: ../../software/further-software.rst:32
+#: ../../software/further-software.rst:31
 msgid "Installation/deinstallation of UCS components in the Univention App Center"
 msgstr "Installation/Deinstallation von UCS-Komponenten im Univention App Center"
 
-#: ../../software/further-software.rst:34
+#: ../../software/further-software.rst:33
 msgid ""
 "All software components offered in the Univention Installer can also be "
 "installed and removed at a later point in time via the Univention App "
@@ -360,17 +360,18 @@ msgstr ""
 "ausgewählt werden. Weitere Hinweise zum Univention App Center finden sich"
 " in :ref:`software-appcenter`."
 
-#: ../../software/further-software.rst:45
+#: ../../software/further-software.rst:41
+#: ../../software/further-software.rst:44
 msgid "Selection of UCS components in the App Center"
 msgstr "Auswahl von UCS-Komponenten im App Center"
 
-#: ../../software/further-software.rst:50
+#: ../../software/further-software.rst:49
 msgid "Installation/removal of individual packages via |UCSUMC| module"
 msgstr ""
 "Installation/Entfernung einzelner Pakete über Univention Management "
 "Console-Modul"
 
-#: ../../software/further-software.rst:52
+#: ../../software/further-software.rst:51
 msgid ""
 "The UMC module :guilabel:`Package Management` can be used to install and "
 "uninstall individual software packages."
@@ -378,13 +379,13 @@ msgstr ""
 "Mit dem UMC-Modul :guilabel:`Paket-Verwaltung` können einzelne "
 "Softwarepakete installiert und deinstalliert werden."
 
-#: ../../software/further-software.rst:60
+#: ../../software/further-software.rst:56
 msgid ""
 "Installing the package univention-squid via |UCSUMC| module 'Package "
 "management'"
 msgstr "Installation des Pakets univention-squid im UMC-Modul 'Paket-Verwaltung'"
 
-#: ../../software/further-software.rst:60
+#: ../../software/further-software.rst:59
 msgid ""
 "Installing the package :program:`univention-squid` via |UCSUMC| module "
 "'Package management'"
@@ -392,7 +393,7 @@ msgstr ""
 "Installation des Pakets :program:`univention-squid` mittels |UCSUMC| "
 "Modul *Paket-Verwaltung*"
 
-#: ../../software/further-software.rst:63
+#: ../../software/further-software.rst:62
 msgid ""
 "A search mask is displayed on the start page in which the user can select"
 " the package category or a search filter (name or description). The "
@@ -403,19 +404,19 @@ msgstr ""
 "stehen. Die Ergebnisliste besteht aus einer Tabelle mit den folgenden "
 "Spalten:"
 
-#: ../../software/further-software.rst:67
+#: ../../software/further-software.rst:66
 msgid "Package name"
 msgstr "Paketname"
 
-#: ../../software/further-software.rst:69
+#: ../../software/further-software.rst:68
 msgid "Package description"
 msgstr "Paketbeschreibung"
 
-#: ../../software/further-software.rst:71
+#: ../../software/further-software.rst:70
 msgid "Installation status"
 msgstr "Installationsstatus"
 
-#: ../../software/further-software.rst:73
+#: ../../software/further-software.rst:72
 msgid ""
 "Clicking an entry in the result list opens a detailed information page "
 "with a comprehensive description of the package."
@@ -424,7 +425,7 @@ msgstr ""
 "detaillierte Informationsseite zu dem Softwarepaket angezeigt, u.a. eine "
 "ausführliche Beschreibung und die Versionsnummer."
 
-#: ../../software/further-software.rst:76
+#: ../../software/further-software.rst:75
 msgid ""
 "In addition, one or more buttons will be displayed. They have the "
 "following meanings:"
@@ -432,61 +433,61 @@ msgstr ""
 "Zusätzlich werden ein oder mehrere Buttons angezeigt. Sie haben die "
 "folgenden Bedeutungen:"
 
-#: ../../software/further-software.rst:80
+#: ../../software/further-software.rst:78
 msgid "Install"
 msgstr "Installieren"
 
-#: ../../software/further-software.rst:80
+#: ../../software/further-software.rst:79
 msgid "is displayed if the software package is not installed yet."
 msgstr "wird angezeigt, falls das Softwarepaket noch nicht installiert ist."
 
-#: ../../software/further-software.rst:83
+#: ../../software/further-software.rst:82
 msgid "is displayed if the software package is installed."
 msgstr "wird angezeigt, falls das Paket installiert ist."
 
-#: ../../software/further-software.rst:86
+#: ../../software/further-software.rst:84
 msgid "Upgrade"
 msgstr "Aktualisieren"
 
-#: ../../software/further-software.rst:86
+#: ../../software/further-software.rst:85
 msgid "is displayed if the software package is installed but not updated."
 msgstr ""
 "wird angezeigt, falls das Softwarepaket bereits installiert, aber nicht "
 "aktuell ist."
 
-#: ../../software/further-software.rst:89
+#: ../../software/further-software.rst:87
 msgid "Close"
 msgstr "Schließen"
 
-#: ../../software/further-software.rst:89
+#: ../../software/further-software.rst:88
 msgid "can be used for returning to the previous search request."
 msgstr "kann verwendet werden, um zur vorherigen Suchanfrage zurück zu kehren."
 
-#: ../../software/further-software.rst:94
+#: ../../software/further-software.rst:93
 msgid "Installation/removal of individual packages in the command line"
 msgstr "Installation/Deinstallation von einzelnen Paketen auf der Kommandozeile"
 
-#: ../../software/further-software.rst:96 ../../software/updates.rst:76
+#: ../../software/further-software.rst:95 ../../software/updates.rst:75
 msgid "The following steps must be performed with ``root`` user rights."
 msgstr "Die folgenden Schritte müssen mit ``root``-Rechten durchgeführt werden."
 
-#: ../../software/further-software.rst:98
+#: ../../software/further-software.rst:97
 msgid "Individual packages are installed using the command:"
 msgstr "Die Installation einzelner Pakete erfolgt mit dem Kommando"
 
-#: ../../software/further-software.rst:100
+#: ../../software/further-software.rst:99
 msgid "$ univention-install PACKAGENAME"
 msgstr "$ univention-install PACKAGENAME"
 
-#: ../../software/further-software.rst:105
+#: ../../software/further-software.rst:104
 msgid "Packages can be removed with the following command:"
 msgstr "Pakete können mit dem folgenden Befehl entfernt werden:"
 
-#: ../../software/further-software.rst:107
+#: ../../software/further-software.rst:106
 msgid "$ univention-remove PACKAGENAME"
 msgstr "$ univention-remove PACKAGENAME"
 
-#: ../../software/further-software.rst:111
+#: ../../software/further-software.rst:110
 msgid ""
 "If the name of a package is unknown, the command :command:`apt-cache "
 "search` can be used to search for the package. Parts of the name or words"
@@ -497,15 +498,15 @@ msgstr ""
 "Aufrufparameter können Teile des Namens oder Wörter, die in der "
 "Beschreibung eines Paketes vorkommen, angegeben werden, z.B."
 
-#: ../../software/further-software.rst:115
+#: ../../software/further-software.rst:114
 msgid "$ apt-cache search fax"
 msgstr "$ apt-cache search fax"
 
-#: ../../software/further-software.rst:123
+#: ../../software/further-software.rst:122
 msgid "Hook scripts for administrators"
 msgstr "Hook Skripte für Administratoren"
 
-#: ../../software/further-software.rst:125
+#: ../../software/further-software.rst:124
 msgid ""
 "Custom scripts can be called after each app installation, -upgrade or "
 "-removal. Such scripts can be used to automate repeating administrative "
@@ -515,7 +516,7 @@ msgstr ""
 " oder Deinstallation von Apps ausgeführt werden. Solche Skripte erlauben "
 "die Automatisierung wiederkehrender administrativer Aufgaben."
 
-#: ../../software/further-software.rst:128
+#: ../../software/further-software.rst:127
 msgid ""
 "To use this feature custom scripts can be placed in one of the "
 "directories listed below. If such a directory does not yet exist, it can "
@@ -525,31 +526,32 @@ msgstr ""
 " folgenden Verzeichnisse abgelegt werden. Wenn ein solches Verzeichnis "
 "noch nicht existiert, kann es manuell angelegt werden."
 
-#: ../../software/further-software.rst:132
+#: ../../software/further-software.rst:131
 msgid ""
 ":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
 "install.d/`"
 msgstr ""
 ":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
 "install.d/`"
+
+#: ../../software/further-software.rst:132
+msgid ""
+":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
+"upgrade.d/`"
+msgstr ""
+":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
+"upgrade.d/`"
 
 #: ../../software/further-software.rst:133
 msgid ""
 ":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
-"upgrade.d/`"
-msgstr ""
-":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
-"upgrade.d/`"
-
-#: ../../software/further-software.rst:134
-msgid ""
-":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
 "remove.d/`"
 msgstr ""
 ":file:`/var/lib/univention-appcenter/apps/{{appid}}/local/hooks/post-"
 "remove.d/`"
 
-#: ../../software/further-software.rst:136
+#: ../../software/further-software.rst:135
+#, python-brace-format
 msgid ""
 "Where ``{appid}`` is the name of the app for which the scripts should be "
 "executed."
@@ -557,7 +559,7 @@ msgstr ""
 "Wobei ``{appid}`` der Name einer App ist, für welche die Skripte "
 "ausgeführt werden sollen."
 
-#: ../../software/further-software.rst:139
+#: ../../software/further-software.rst:138
 msgid ""
 "Script file names are only allowed to consist of lower case letters and "
 "numbers (``^[a-z0-9]+$``). Additionally scripts have to be marked as "
@@ -575,7 +577,7 @@ msgstr ""
 "werden würden. Weitere Informationen können der Manpage entnommen werden "
 "mit :command:`man run-parts`."
 
-#: ../../software/further-software.rst:146
+#: ../../software/further-software.rst:145
 msgid ""
 "The :file:`/var/log/univention/appcenter.log` contains possible scripting"
 " error messages and further hints."
@@ -583,7 +585,7 @@ msgstr ""
 "Die :file:`/var/log/univention/appcenter.log` enthält mögliche Fehler bei"
 " der Ausführung der Skripte und weitere Hinweise."
 
-#: ../../software/further-software.rst:152
+#: ../../software/further-software.rst:151
 msgid ""
 "Policy-based installation/deinstallation of individual packages via "
 "package lists"
@@ -591,7 +593,7 @@ msgstr ""
 "Richtlinienbasierte Installation/Deinstallation von einzelnen Paketen "
 "über Paketlisten"
 
-#: ../../software/further-software.rst:154
+#: ../../software/further-software.rst:153
 msgid ""
 "Package lists can be used to install and remove software using policies. "
 "This allows central software deployment for a large number of computer "
@@ -601,11 +603,11 @@ msgstr ""
 " werden. Dadurch lassen sich auch große Stückzahlen an Rechnersystemen "
 "zentral mit neuer Software versehen."
 
-#: ../../software/further-software.rst:157
+#: ../../software/further-software.rst:156
 msgid "Each system role has its own package policy type."
 msgstr "Jede Systemrolle verfügt über eine eigenen Paket-Richtlinien-Typ."
 
-#: ../../software/further-software.rst:159
+#: ../../software/further-software.rst:158
 msgid ""
 "Package policies are managed in the UMC module :guilabel:`Policies` with "
 "the *Policy: Packages + system role*."
@@ -613,46 +615,43 @@ msgstr ""
 "Paketrichtlinien werden im UMC-Modul :guilabel:`Richtlinien` mit dem "
 "Objekttyp *Richtlinie: Pakete + Systemrolle* verwaltet."
 
-#: ../../software/further-software.rst:162
-#: ../../software/package-maintenance-policy.rst:26
+#: ../../software/further-software.rst:161
 msgid "*General* tab"
 msgstr "Reiter *Allgemein*"
 
-#: ../../software/further-software.rst:166
-#: ../../software/package-maintenance-policy.rst:30
+#: ../../software/further-software.rst:165
 msgid "Attribute"
 msgstr "Attribut"
 
-#: ../../software/further-software.rst:167
-#: ../../software/package-maintenance-policy.rst:31
+#: ../../software/further-software.rst:166
 msgid "Description"
 msgstr "Beschreibung"
 
-#: ../../software/further-software.rst:169
+#: ../../software/further-software.rst:168
 msgid "Name"
 msgstr "Name"
 
-#: ../../software/further-software.rst:170
+#: ../../software/further-software.rst:169
 msgid "An unambiguous name for this package list, e.g., *mail server*."
 msgstr "Ein eindeutiger Name für diese Paketliste, z.B. *Standort-Server*."
 
-#: ../../software/further-software.rst:172
+#: ../../software/further-software.rst:171
 msgid "Package installation list"
 msgstr "Pakete Installationsliste"
 
-#: ../../software/further-software.rst:173
+#: ../../software/further-software.rst:172
 msgid "A list of packages to be installed."
 msgstr "Eine Liste zu installierender Pakete."
 
-#: ../../software/further-software.rst:175
+#: ../../software/further-software.rst:174
 msgid "Package removal list"
 msgstr "Pakete Deinstallationsliste"
 
-#: ../../software/further-software.rst:176
+#: ../../software/further-software.rst:175
 msgid "A list of packages to be removed."
 msgstr "Eine Liste zu entfernender Pakete."
 
-#: ../../software/further-software.rst:178
+#: ../../software/further-software.rst:177
 msgid ""
 "The software packages defined in a package list are installed/uninstalled"
 " at the time defined in the :guilabel:`Maintenance` policy (for the "
@@ -664,7 +663,7 @@ msgstr ""
 "Konfiguration siehe :ref:`computers-softwaremanagement-maintenance-"
 "policy`) installiert oder deinstalliert."
 
-#: ../../software/further-software.rst:182
+#: ../../software/further-software.rst:181
 msgid ""
 "The software assignable in the package policies are also registered in "
 "the LDAP."
@@ -672,15 +671,15 @@ msgstr ""
 "Die in den Pakete-Richtlinien zuordbaren Softwarepakete werden ebenfalls "
 "im LDAP registriert."
 
-#: ../../software/index.rst:36
+#: ../../software/index.rst:35
 msgid "Chapter contents:"
 msgstr "Kapitelinhalte:"
 
-#: ../../software/index.rst:9
+#: ../../software/index.rst:8
 msgid "Software deployment"
 msgstr "Softwareverteilung"
 
-#: ../../software/index.rst:11
+#: ../../software/index.rst:10
 msgid ""
 "The software deployment integrated in UCS offers extensive possibilities "
 "for the rollout and updating of UCS installations. Security and version "
@@ -699,7 +698,7 @@ msgstr ""
 "die Aktualisierung von Microsoft Windows-Systemen. Hierfür ist eine "
 "zusätzliche Windows-Softwareverteilung nötig."
 
-#: ../../software/index.rst:18
+#: ../../software/index.rst:17
 msgid ""
 "For larger installations, there is the possibility of establishing a "
 "local repository server from which all further updates can be performed, "
@@ -709,7 +708,7 @@ msgstr ""
 "Repository-Server einzurichten, von dem aus alle weiteren "
 "Aktualisierungen durchgeführt werden (siehe :ref:`software-config-repo`)."
 
-#: ../../software/index.rst:22
+#: ../../software/index.rst:21
 msgid ""
 "The UCS software deployment is based on the underlying Debian package "
 "management tools, which are expanded through UCS-specific tools. The "
@@ -726,7 +725,7 @@ msgstr ""
 "automatisiert werden, siehe :ref:`computers-softwaremanagement-"
 "maintenance-policy`."
 
-#: ../../software/index.rst:29
+#: ../../software/index.rst:28
 msgid ""
 "The software monitor provides a tool with which all package installations"
 " statuses can be centrally stored in a database, see :ref:`computers-"
@@ -736,7 +735,7 @@ msgstr ""
 "Paketinstallationsstände zentral in einer Datenbank erfasst werden, siehe"
 " :ref:`computers-software-monitor`."
 
-#: ../../software/index.rst:33
+#: ../../software/index.rst:32
 msgid ""
 "The initial installation of UCS systems is not covered in this chapter, "
 "but is documented in :ref:`installation-chapter` instead."
@@ -745,110 +744,27 @@ msgstr ""
 "Kapitels, sie wird stattdessen in :ref:`installation-chapter` "
 "beschrieben."
 
-#: ../../software/package-maintenance-policy.rst:8
+#: ../../software/package-maintenance-policy.rst:7
 msgid "Specification of an update point using the package maintenance policy"
 msgstr "Festlegung eines Aktualisierungszeitpunkts mit der Paketpflege-Richtlinie"
 
-#: ../../software/package-maintenance-policy.rst:10
+#: ../../software/package-maintenance-policy.rst:9
 msgid ""
-"A *Maintenance* policy (see :ref:`central-policies`) in the UMC modules "
-"for computer and domain management can be used to specify a point at "
-"which the following steps should be performed:"
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`lifecycle-package-maintenance-policy` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"Mit einer :guilabel:`Paketpflege`-Richtlinie (siehe auch :ref:`central-"
-"policies`) in den UMC-Modulen zur Rechner- und Domänenverwaltung kann ein"
-" Zeitpunkt vorgegeben werden, an dem die folgenden Schritte durchgeführt "
-"werden:"
+"Der Inhalt dieses Abschnitts ist umgezogen nach "
+":external+uv-ucs-operation:ref"
+":`lifecycle-package-maintenance-policy` in :cite:t:`uv-ucs-operation`."
 
-#: ../../software/package-maintenance-policy.rst:14
-msgid ""
-"Check for available release updates to be installed (see :ref:`computers-"
-"softwaremanagement-release-policy`) and, if applicable, installation."
-msgstr ""
-"Prüfung auf verfügbare und zu installierende Release-Updates (siehe :ref"
-":`computers-softwaremanagement-release-policy`) und gegebenenfalls "
-"Installation"
-
-#: ../../software/package-maintenance-policy.rst:18
-msgid ""
-"Installation/deinstallation of package lists (see :ref:`computers-"
-"softwaremanagement-package-lists`)"
-msgstr ""
-"Installation/Deinstallation von Paketlisten (siehe :ref:`computers-"
-"softwaremanagement-package-lists`)"
-
-#: ../../software/package-maintenance-policy.rst:21
-msgid "Installation of available errata updates"
-msgstr "Installation verfügbarer Errata-Updates"
-
-#: ../../software/package-maintenance-policy.rst:23
-msgid ""
-"Alternatively, the updates can also be performed when the system is "
-"booting or shut down."
-msgstr ""
-"Alternativ können die Aktualisierungen auch beim Systemstart oder beim "
-"Herunterfahren des Systems erfolgen."
-
-#: ../../software/package-maintenance-policy.rst:33
-msgid "Perform maintenance after system startup"
-msgstr "Paketpflege durchführen nach Hochfahren des Systems"
-
-#: ../../software/package-maintenance-policy.rst:34
-msgid ""
-"If this option is activated, the update steps are performed when the "
-"computer is started up."
-msgstr ""
-"Falls diese Option aktiviert ist, werden die Aktualisierungsschritte "
-"während des Startvorgangs des Rechners durchgeführt. "
-
-#: ../../software/package-maintenance-policy.rst:37
-msgid "Perform maintenance before system shutdown"
-msgstr "Paketpflege durchführen vor Herunterfahren des Systems"
-
-#: ../../software/package-maintenance-policy.rst:38
-msgid ""
-"If this option is activated, the update steps are performed when the "
-"computer is shut down."
-msgstr ""
-"Falls diese Option aktiviert ist, werden die Aktualisierungsschritte beim"
-" Herunterfahren des Rechners durchgeführt."
-
-#: ../../software/package-maintenance-policy.rst:41
-msgid "Use Cron settings"
-msgstr "Cron Einstellung benutzen"
-
-#: ../../software/package-maintenance-policy.rst:42
-msgid ""
-"If this flag is activated, the fields *Month*, *Day of week*, *Day*, "
-"*Hour* and *Minute* can be used to specify an exact time when the update "
-"steps should be performed."
-msgstr ""
-"Wird dieses Feld aktiviert, kann über die Felder *Monat*, *Wochentag*, "
-"*Tag*, *Stunde* und *Minute* ein genauer Zeitpunkt angegeben werden, an "
-"dem die Aktualisierungsschritte durchgeführt werden sollen."
-
-#: ../../software/package-maintenance-policy.rst:46
-msgid "Reboot after maintenance"
-msgstr "Nach Paketpflege neu starten"
-
-#: ../../software/package-maintenance-policy.rst:47
-msgid ""
-"This option allows you to perform an automatic system restart after "
-"release updates either directly or after a specified time period of "
-"hours."
-msgstr ""
-"Diese Option ermöglicht es, nach Release-Aktualisierungen optional einen "
-"automatischen Neustart des Systems durchzuführen, entweder direkt oder "
-"nach dem angegebenen Zeitintervall in Stunden."
-
-#: ../../software/repository-server.rst:8
+#: ../../software/repository-server.rst:7
 msgid ""
 "Configuration of the repository server for updates and package "
 "installations"
 msgstr "Konfiguration des Repository-Servers für Updates und Paketinstallationen"
 
-#: ../../software/repository-server.rst:10
-#: ../../software/repository-server.rst:75
+#: ../../software/repository-server.rst:9
+#: ../../software/repository-server.rst:74
 msgid ""
 "Package installations and updates can either be performed from the "
 "Univention update server or from a locally maintained repository. A local"
@@ -865,11 +781,11 @@ msgstr ""
 "werden können, ermöglicht ein lokales Repository auch die Aktualisierung "
 "von UCS-Umgebungen ohne Internetanbindung."
 
-#: ../../software/repository-server.rst:17
+#: ../../software/repository-server.rst:16
 msgid "A local repository can require a lot of disk space."
 msgstr "Ein lokales Repository kann viel Plattenplatz in Anspruch nehmen."
 
-#: ../../software/repository-server.rst:19
+#: ../../software/repository-server.rst:18
 msgid ""
 "Using the registered settings, APT package sources are automatically "
 "generated in the :file:`/etc/apt/sources.list.d/` directory for release "
@@ -883,7 +799,7 @@ msgstr ""
 " System weitere Repositorys benötigt werden, können diese in die Datei "
 ":file:`/etc/apt/sources.list` eingetragen werden."
 
-#: ../../software/repository-server.rst:24
+#: ../../software/repository-server.rst:23
 msgid ""
 "By default the Univention repository ``updates.software-univention.de`` "
 "is used for a new installation."
@@ -891,7 +807,7 @@ msgstr ""
 "Bei einer Neuinstallation wird in der Grundeinstellung das Univention-"
 "Repository ``updates.software-univention.de`` verwendet."
 
-#: ../../software/repository-server.rst:27
+#: ../../software/repository-server.rst:26
 msgid ""
 "The Univention repository contains all packages provided by Univention "
 "and Debian. A distinction is made between maintained and unmaintained "
@@ -901,7 +817,7 @@ msgstr ""
 "bereitgestellten Pakete. Dabei wird zwischen maintained und unmaintained "
 "Paketen unterschieden."
 
-#: ../../software/repository-server.rst:30
+#: ../../software/repository-server.rst:29
 msgid ""
 "All packages in the standard package scope are in *maintained* status. "
 "Security updates are provided in a timely manner only for *maintained* "
@@ -914,7 +830,7 @@ msgstr ""
 "System unter :file:`/usr/share/univention-errata-level/maintained-"
 "packages.txt` einsehbar."
 
-#: ../../software/repository-server.rst:35
+#: ../../software/repository-server.rst:34
 msgid ""
 "*unmaintained* packages are not covered by security updates or other "
 "maintenance. To check if *unmaintained* packages are installed, the "
@@ -926,7 +842,7 @@ msgstr ""
 " installiert sind, kann das Kommando :command:`univention-list-installed-"
 "unmaintained-packages` ausgeführt werden."
 
-#: ../../software/repository-server.rst:39
+#: ../../software/repository-server.rst:38
 msgid ""
 "For additional repositories the installation of *unmaintained* packages "
 "is not possible by default. To enable installation, the |UCSUCRV| "
@@ -939,11 +855,11 @@ msgstr ""
 ":envvar:`repository/online/component/.*/unmaintained` auf ``yes`` gesetzt"
 " werden."
 
-#: ../../software/repository-server.rst:46
+#: ../../software/repository-server.rst:45
 msgid "Configuration via |UCSUMC| module"
 msgstr "Konfiguration über |UCSUMC| Modul"
 
-#: ../../software/repository-server.rst:48
+#: ../../software/repository-server.rst:47
 msgid ""
 "The :guilabel:`Repository server` can be specified in the UMC module "
 ":guilabel:`Repository Settings`."
@@ -951,11 +867,11 @@ msgstr ""
 "Im UMC-Modul :guilabel:`Repository-Einstellungen` kann der :guilabel"
 ":`Repository-Server` festgelegt werden."
 
-#: ../../software/repository-server.rst:54
+#: ../../software/repository-server.rst:53
 msgid "Configuration via Univention Configuration Registry"
 msgstr "Konfiguration über Univention Configuration Registry"
 
-#: ../../software/repository-server.rst:56
+#: ../../software/repository-server.rst:55
 msgid ""
 "The repository server to be used can be entered in the |UCSUCRV| "
 ":envvar:`repository/online/server` and is preset to ``updates.software-"
@@ -965,11 +881,11 @@ msgstr ""
 ":envvar:`repository/online/server` eingetragen und ist bei einer "
 "Neuinstallation auf ``updates.software-univention.de`` voreingestellt."
 
-#: ../../software/repository-server.rst:63
+#: ../../software/repository-server.rst:62
 msgid "Policy-based configuration of the repository server"
 msgstr "Richtlinienbasierte Konfiguration des Repository-Servers"
 
-#: ../../software/repository-server.rst:65
+#: ../../software/repository-server.rst:64
 msgid ""
 "The repository server to be used can also be specified using the "
 "*Repository server* policy in the |UCSUMC| module :guilabel:`Computers`. "
@@ -981,11 +897,11 @@ msgstr ""
 "werden. In dem Auswahlfeld werden UCS-Server-Systeme angezeigt, für die "
 "ein DNS-Eintrag hinterlegt ist (siehe auch :ref:`central-policies`)."
 
-#: ../../software/repository-server.rst:73
+#: ../../software/repository-server.rst:72
 msgid "Creating and updating a local repository"
 msgstr "Einrichtung und Aktualisierung eines lokalen Repositorys"
 
-#: ../../software/repository-server.rst:82
+#: ../../software/repository-server.rst:81
 msgid ""
 "The local repository can be activated/deactivated using the |UCSUCRV| "
 ":envvar:`local/repository`."
@@ -993,7 +909,7 @@ msgstr ""
 "Durch die |UCSUCRV| :envvar:`local/repository` kann das lokale Repository"
 " aktiviert/deaktiviert werden."
 
-#: ../../software/repository-server.rst:85
+#: ../../software/repository-server.rst:84
 msgid ""
 "There is also the possibility of synchronizing local repositories, which "
 "means, for example, a main repository is maintained at the company "
@@ -1005,7 +921,7 @@ msgstr ""
 "wird, das dann in lokale Repositorys der einzelnen Standorte "
 "synchronisiert wird."
 
-#: ../../software/repository-server.rst:89
+#: ../../software/repository-server.rst:88
 msgid ""
 "To set up a repository, the :command:`univention-repository-create` "
 "command must be run as the ``root`` user."
@@ -1013,7 +929,7 @@ msgstr ""
 "Um ein Repository einzurichten, muss der Befehl :command:`univention-"
 "repository-create` als Benutzer ``root`` aufgerufen werden."
 
-#: ../../software/repository-server.rst:92
+#: ../../software/repository-server.rst:91
 msgid ""
 "The packages in the repository can be updated using the :command"
 ":`univention-repository-update` tool. With :command:`univention-"
@@ -1029,7 +945,7 @@ msgstr ""
 ":envvar:`repository/mirror/server` definiert (typischerweise ``updates"
 ".software-univention.de``)."
 
-#: ../../software/repository-server.rst:99
+#: ../../software/repository-server.rst:98
 msgid ""
 "An overview of the possible options is displayed with the following "
 "command:"
@@ -1037,11 +953,11 @@ msgstr ""
 "Eine Übersicht über die möglichen Optionen kann mit folgendem Befehl "
 "aufgerufen werden:"
 
-#: ../../software/repository-server.rst:101
+#: ../../software/repository-server.rst:100
 msgid "$ univention-repository-update -h"
 msgstr "$ univention-repository-update -h"
 
-#: ../../software/repository-server.rst:106
+#: ../../software/repository-server.rst:105
 msgid ""
 "The repository is stored in the :file:`/var/lib/univention-"
 "repository/mirror/` directory."
@@ -1049,7 +965,7 @@ msgstr ""
 "Das Repository wird im Verzeichnis :file:`/var/lib/univention-"
 "repository/mirror/` vorgehalten."
 
-#: ../../software/software-monitor.rst:8
+#: ../../software/software-monitor.rst:7
 msgid ""
 "Central monitoring of software installation statuses with the software "
 "monitor"
@@ -1057,189 +973,28 @@ msgstr ""
 "Zentrale Überwachung von Softwareinstallationsständen mit dem Software-"
 "Monitor"
 
-#: ../../software/software-monitor.rst:12
+#: ../../software/software-monitor.rst:9
 msgid ""
-"The software monitor is a database in which information is stored "
-"concerning the software packages installed across all UCS systems. This "
-"database offers an administrator an overview of which release and package"
-" versions are installed in the domain and offers information for the "
-"step-by-step updating of a UCS domain and for use in identifying "
-"problems."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`lifecycle-software-monitor` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"Der Software-Monitor ist eine Datenbank, in der Informationen über die "
-"auf UCS-Systemen installierten Softwarepakete aufgezeichnet werden.  "
-"Durch diese Datenbank kann sich ein Administrator einen Überblick "
-"verschaffen, welche Release- und Paketversionen auf den Systemen der "
-"Domäne installiert sind und diese Informationen bei der schrittweisen "
-"Aktualisierung einer UCS-Domäne nutzen und Installations-Probleme "
-"erkennen."
+"Der Inhalt dieses Abschnitts ist umgezogen nach "
+":external+uv-ucs-operation:ref"
+":`lifecycle-software-monitor` in :cite:t:`uv-ucs-operation`."
 
-#: ../../software/software-monitor.rst:18
-msgid ""
-"The software monitor can be installed from the Univention App Center with"
-" the application :program:`Software installation monitor`. Alternatively,"
-" the software package :program:`univention-pkgdb` can be installed. "
-"Additional information can be found in :ref:`computers-"
-"softwaremanagement-install-software`."
-msgstr ""
-"Der Software-Monitor kann mit der Applikation *Software-"
-"Installationsmonitor* aus dem Univention App Center installiert werden. "
-"Alternativ kann das Softwarepaket :program:`univention-pkgdb` installiert"
-" werden. Weitere Informationen finden sich in :ref:`computers-"
-"softwaremanagement-install-software`."
-
-#: ../../software/software-monitor.rst:23
-msgid ""
-"UCS systems update their entries automatically when software is "
-"installed, uninstalled or updated. The system on which the software "
-"monitor is operated is located by the DNS service record ``_pkgdb._tcp``."
-msgstr ""
-"UCS-Systeme aktualisieren ihre Einträge bei der Installation, Entfernung "
-"und Aktualisierung von Software automatisch. Das System, auf dem der "
-"Software-Monitor betrieben wird, wird dabei durch den DNS-Service-Record "
-"``_pkgdb._tcp`` lokalisiert."
-
-#: ../../software/software-monitor.rst:27
-msgid ""
-"The software monitor brings its own UMC module :guilabel:`Software "
-"monitor`. The following functions are available:"
-msgstr ""
-"Der Software-Monitor bringt sein eigenes UMC-Modul :guilabel:`Software-"
-"Monitor` mit. Folgende Funktionen stehen zur Verfügung:"
-
-#: ../../software/software-monitor.rst:32
-msgid "Systems"
-msgstr "Systeme"
-
-#: ../../software/software-monitor.rst:31
-msgid ""
-"allows to search for the version numbers of installed systems. It is "
-"possible to search for system names, UCS versions and system roles."
-msgstr ""
-"erlaubt die Suche nach den installierten Versionsständen von UCS-"
-"Systemen. Es kann nach Systemnamen, UCS-Versionen und Systemrollen "
-"gesucht werden."
-
-#: ../../software/software-monitor.rst:57
-msgid "Packages"
-msgstr "Pakete"
-
-#: ../../software/software-monitor.rst:35
-msgid ""
-"allows to search in the installation data tracked by the package status "
-"database. Besides searching for a *Package name* there are various search"
-" possibilities available for the installation status of packages:"
-msgstr ""
-"ermöglicht die Suche in den von der Paketstatusdatenbank erfassten "
-"Installationsdaten. Neben der Suche nach *Paketnamen* gibt es auch die "
-"folgenden Suchmöglichkeiten zu den Installationszuständen von Paketen:"
-
-#: ../../software/software-monitor.rst:45
-msgid "Selection state"
-msgstr "Auswahlstatus"
-
-#: ../../software/software-monitor.rst:40
-msgid ""
-"The *selection state* influences the action taken when updating a "
-"package. ``Install`` is used to select a package for installation. If a "
-"package is configured to ``Hold`` it will be excluded from further "
-"updates. There are two possibilities for uninstalling a package: A "
-"package removed with ``DeInstall`` keeps locally created configuration "
-"data, whilst a package removed with ``Purge`` is completely deleted."
-msgstr ""
-"Der *Auswahlstatus* beeinflusst das Verhalten bei der Aktualisierung "
-"eines Pakets. Durch ``Install`` wird ein Paket zur Installation "
-"ausgewählt. Ist ein Paket auf ``Hold`` konfiguriert, so wird es von "
-"weiterer Aktualisierung ausgenommen. Es existieren zwei Möglichkeiten ein"
-" Paket zu deinstallieren: Ein mit ``DeInstall`` entferntes Paket hält "
-"lokal erzeugte Konfigurations-Daten weiterhin vor, während ein mit "
-"``Purge`` entferntes Paket komplett gelöscht wird."
-
-#: ../../software/software-monitor.rst:51
-msgid "Installation state"
-msgstr "Installationsstatus"
-
-#: ../../software/software-monitor.rst:48
-msgid ""
-"The *installation state* describes the status of an installed package in "
-"relation to upcoming updates. The normal status is ``Ok``, which leads to"
-" a package being updated when a newer version exists. If a package is "
-"configured to ``Hold`` it will be excluded from the update."
-msgstr ""
-"Der *Installationsstatus* beschreibt den Status eines installierten "
-"Pakets im Hinblick auf kommende Aktualisierungen. Der Normalfall ist "
-"``Ok``, was dazu führt, dass ein Paket bei Vorhandensein einer "
-"aktuelleren Version aktualisiert würde. Ist ein Paket auf ``Hold`` "
-"konfiguriert, so wird es von der Aktualisierung ausgenommen."
-
-#: ../../software/software-monitor.rst:57
-msgid "Package state"
-msgstr "Paketstatus"
-
-#: ../../software/software-monitor.rst:54
-msgid ""
-"The *package state* describes the status of a setup package. The normal "
-"status here is ``Installed`` for installed packages and ``ConfigFiles`` "
-"for removed packages. All other statuses appear when the package's "
-"installation was canceled in different phases."
-msgstr ""
-"Der *Paketstatus* beschreibt den Zustand eines eingerichteten Pakets. Der"
-" Normalfall ist ``Installed`` für installierte und ``ConfigFiles`` für "
-"entfernte Pakete, alle übrigen Zustände entstehen, wenn die Installation "
-"des Pakets in verschiedenen Phasen abgebrochen wurde."
-
-#: ../../software/software-monitor.rst:64
-msgid "Searching for packages in the software monitor"
-msgstr "Suche nach Paketen im Software-Monitor"
-
-#: ../../software/software-monitor.rst:66
-msgid ""
-"If you do not wish UCS systems to store installation processes in the "
-"software monitor (e.g., when there is no network connection to the "
-"database), this can be arranged by setting the |UCSUCRV| "
-":envvar:`pkgdb/scan` to ``no``."
-msgstr ""
-"Wenn verhindert werden soll, dass UCS-Systeme Installationsvorgänge im "
-"Software-Monitor aufzeichnen, etwa weil keine Netzwerkverbindung zur "
-"Datenbank besteht, kann dies durch Setzen der |UCSUCRV| "
-":envvar:`pkgdb/scan` auf ``no`` abgeschaltet werden."
-
-#: ../../software/software-monitor.rst:70
-msgid ""
-"Should storing be reactivated at a later date, the command :command"
-":`univention-pkgdb-scan` must be executed to ensure that package versions"
-" installed in the meanwhile are also adopted in the database."
-msgstr ""
-"Wenn die Aufzeichnungen danach wieder aktiviert werden, muss das Kommando"
-" :command:`univention-pkgdb-scan` ausgeführt werden, damit die in der "
-"Zwischenzeit installierten Paketversionen in die Datenbank übernommen "
-"werden."
-
-#: ../../software/software-monitor.rst:74
-msgid ""
-"The following command can be used to remove a system's program inventory "
-"from the database again:"
-msgstr ""
-"Mit dem folgenden Befehl kann der Programmbestand eines Systems wieder "
-"aus der Datenbank entfernt werden:"
-
-#: ../../software/software-monitor.rst:77
-msgid "$ univention-pkgdb-scan --remove-system [HOSTNAME]"
-msgstr "$ univention-pkgdb-scan --remove-system [HOSTNAME]"
-
-#: ../../software/ucs-versions.rst:8
+#: ../../software/ucs-versions.rst:7
 msgid "Differentiation of update variants / UCS versions"
 msgstr "Unterscheidung der Update-Varianten / Aufbau der UCS-Versionen"
 
-#: ../../software/ucs-versions.rst:10
+#: ../../software/ucs-versions.rst:9
 msgid "Four types of UCS updates are differentiated:"
 msgstr "Vier Arten von UCS-Updates werden unterschieden:"
 
-#: ../../software/ucs-versions.rst:15
+#: ../../software/ucs-versions.rst:11
 msgid "Major releases"
 msgstr "Major Releases"
 
-#: ../../software/ucs-versions.rst:13
+#: ../../software/ucs-versions.rst:12
 msgid ""
 "*Major releases* appear approximately every three to four years. Major "
 "releases can differ significantly from previous major releases in terms "
@@ -1250,11 +1005,11 @@ msgstr ""
 "ihres Leistungsumfangs, ihrer Funktionsweise und der darin enthaltenen "
 "Software unterscheiden."
 
-#: ../../software/ucs-versions.rst:25
+#: ../../software/ucs-versions.rst:16
 msgid "Minor releases"
 msgstr "Minor Releases"
 
-#: ../../software/ucs-versions.rst:18
+#: ../../software/ucs-versions.rst:17
 msgid ""
 "During the maintenance period of a major release, *minor releases* are "
 "released approximately every 10-12 months. These updates include "
@@ -1275,11 +1030,11 @@ msgstr ""
 "wird bei der Veröffentlichung der neuen Version in den Release Notes "
 "darauf hingewiesen."
 
-#: ../../software/ucs-versions.rst:29
+#: ../../software/ucs-versions.rst:26
 msgid "Patchlevel releases"
 msgstr "Patchlevel Releases"
 
-#: ../../software/ucs-versions.rst:28
+#: ../../software/ucs-versions.rst:27
 msgid ""
 "*Patchlevel releases* are released approximately every three months and "
 "combine all errata updates published until then."
@@ -1287,11 +1042,11 @@ msgstr ""
 "*Patchlevel Releases* fassen ca. alle drei Monate die bis dahin "
 "veröffentlichten Errata-Updates zusammen."
 
-#: ../../software/ucs-versions.rst:35
+#: ../../software/ucs-versions.rst:30
 msgid "Errata updates"
 msgstr "Errata Updates"
 
-#: ../../software/ucs-versions.rst:32
+#: ../../software/ucs-versions.rst:31
 msgid ""
 "Univention continuously releases *errata updates*. Errata updates provide"
 " fixes for security vulnerabilities, bug fixes, and smaller enhancements "
@@ -1304,7 +1059,7 @@ msgstr ""
 "werden sollen. Eine Aufstellung aller Errata-Updates findet sich unter "
 "https://errata.software-univention.de/."
 
-#: ../../software/ucs-versions.rst:37
+#: ../../software/ucs-versions.rst:36
 msgid ""
 "Every released UCS version has an unambiguous version number; it is "
 "composed of a figure (the major version), a full stop, a second figure "
@@ -1319,7 +1074,7 @@ msgstr ""
 "also das erste Patchlevel-Update für das zweite Minor Update für das "
 "Major-Release UCS 4 bezeichnet."
 
-#: ../../software/ucs-versions.rst:43
+#: ../../software/ucs-versions.rst:42
 msgid ""
 "The *pre-update script* :file:`preup.sh` is run before every release "
 "update. It checks for example whether any problems exist, in which case "
@@ -1333,7 +1088,7 @@ msgstr ""
 ":file:`postup.sh` aufgerufen, das gegebenenfalls weitere Aufräumarbeiten "
 "durchführt."
 
-#: ../../software/ucs-versions.rst:48
+#: ../../software/ucs-versions.rst:47
 msgid ""
 "Errata updates always refer to certain minor releases, e.g., for UCS 5.0."
 " Errata updates can generally be installed for all patch level versions "
@@ -1343,7 +1098,7 @@ msgstr ""
 "beispielsweise für UCS 5.0. Errata-Updates können in der Regel für alle "
 "Patchlevelversionen eines Minor Releases installiert werden."
 
-#: ../../software/ucs-versions.rst:52
+#: ../../software/ucs-versions.rst:51
 msgid ""
 "If a new release or errata updates are available, a corresponding "
 "notification is given when a user opens a UMC module. The availability of"
@@ -1362,11 +1117,11 @@ msgstr ""
 "Pakete, Hinweise zu Fehlerkorrekturen und neuen Funktionen aufgeführt "
 "sind."
 
-#: ../../software/updates.rst:8
+#: ../../software/updates.rst:7
 msgid "Updates of UCS systems"
 msgstr "Aktualisierung von UCS-Systemen"
 
-#: ../../software/updates.rst:10
+#: ../../software/updates.rst:9
 msgid ""
 "There are two ways to update UCS systems; either on individual systems "
 "(via UMC module :guilabel:`Software update` or command line) or via a "
@@ -1377,11 +1132,11 @@ msgstr ""
 "oder auf der Kommandozeile) oder für größere Gruppen von UCS-Systemen "
 "automatisiert über eine UMC-Rechner-Richtlinie."
 
-#: ../../software/updates.rst:17
+#: ../../software/updates.rst:16
 msgid "Update strategy in environments with more than one UCS system"
 msgstr "Update-Strategie in Umgebungen mit mehr als einem UCS-System"
 
-#: ../../software/updates.rst:19
+#: ../../software/updates.rst:18
 msgid ""
 "In environments with more than one UCS system, the update order of the "
 "UCS systems must be borne in mind."
@@ -1389,7 +1144,7 @@ msgstr ""
 "In Umgebungen mit mehr als einem UCS-System muss die Update-Reihenfolge "
 "der UCS-Systeme beachtet werden:"
 
-#: ../../software/updates.rst:22
+#: ../../software/updates.rst:21
 msgid ""
 "The authoritative version of the LDAP directory service is maintained on "
 "the |UCSPRIMARYDN| and replicated on all the remaining LDAP servers of "
@@ -1404,7 +1159,7 @@ msgstr ""
 "|UCSPRIMARYDN| bei einem Release-Update **immer als erstes System "
 "aktualisiert werden**."
 
-#: ../../software/updates.rst:28
+#: ../../software/updates.rst:27
 msgid ""
 "It is generally advisable to update all UCS systems in one maintenance "
 "window whenever possible. If this is not possible, all not-updated UCS "
@@ -1416,13 +1171,13 @@ msgstr ""
 "nicht-aktualisierten UCS-Systeme gegenüber dem |UCSPRIMARYDN| nur eine "
 "Release-Version älter sein."
 
-#: ../../software/updates.rst:36
+#: ../../software/updates.rst:35
 msgid "Updating individual systems via |UCSUMC| module"
 msgstr ""
 "Aktualisierung eines einzelnen Systems im |UCSUMC| Modul Software-"
 "Aktualisierung"
 
-#: ../../software/updates.rst:38
+#: ../../software/updates.rst:37
 msgid ""
 "The UMC module :guilabel:`Software update` allows the installation of "
 "release updates and errata updates."
@@ -1430,7 +1185,7 @@ msgstr ""
 "Mit dem UMC-Modul :guilabel:`Software-Aktualisierung` können Versions- "
 "und Errata-Updates installiert werden."
 
-#: ../../software/updates.rst:41
+#: ../../software/updates.rst:40
 msgid ""
 ":numref:`software-umc-update` shows the overview page of the module. The "
 "currently installed version is displayed under :guilabel:`Release "
@@ -1440,19 +1195,19 @@ msgstr ""
 "oberen Teil des Dialogs wird unter :guilabel:`Release-Aktualisierungen` "
 "der aktuelle Installationsstand angezeigt."
 
-#: ../../software/updates.rst:49
+#: ../../software/updates.rst:45
 msgid "Updating a UCS system via UMC module 'Software update'"
 msgstr ""
 "Aktualisierung eines UCS-Systems über das UMC-Modul 'Software-"
 "Aktualisierung'"
 
-#: ../../software/updates.rst:49
+#: ../../software/updates.rst:48
 msgid "Updating a UCS system via UMC module *Software update*"
 msgstr ""
 "Aktualisierung eines UCS-Systems über das UMC-Modul *Software-"
 "Aktualisierung*"
 
-#: ../../software/updates.rst:52
+#: ../../software/updates.rst:51
 msgid ""
 "If a newer UCS version is available, a selection list is displayed. After"
 " clicking on :guilabel:`Install release updates` and confirmation all "
@@ -1468,7 +1223,7 @@ msgstr ""
 "der Serverdienste während des Updates angezeigt. Eventuelle "
 "Zwischenversionen werden automatisch mitinstalliert."
 
-#: ../../software/updates.rst:60
+#: ../../software/updates.rst:59
 msgid ""
 "Clicking on :guilabel:`Install available errata updates` installs all the"
 " available errata updates for the current release and all installed "
@@ -1478,7 +1233,7 @@ msgstr ""
 "werden alle für das aktuelle Release und die eingebundenen Komponenten "
 "verfügbaren Errata-Updates eingerichtet."
 
-#: ../../software/updates.rst:64
+#: ../../software/updates.rst:63
 msgid ""
 ":guilabel:`Check for package updates` activates an update of the package "
 "sources currently entered. This can be used, for example, if an updated "
@@ -1489,7 +1244,7 @@ msgstr ""
 "verwendet werden, wenn für eine Komponente eine aktualisierte Version "
 "bereitgestellt wurde."
 
-#: ../../software/updates.rst:68 ../../software/updates.rst:90
+#: ../../software/updates.rst:67 ../../software/updates.rst:89
 msgid ""
 "The messages created during the update are written to the file "
 ":file:`/var/log/univention/updater.log`"
@@ -1497,11 +1252,11 @@ msgstr ""
 "Die während der Aktualisierung erzeugten Meldungen werden in die Datei "
 ":file:`/var/log/univention/updater.log` geschrieben."
 
-#: ../../software/updates.rst:74
+#: ../../software/updates.rst:73
 msgid "Updating individual systems via the command line"
 msgstr "Aktualisierung eines einzelnen Systems auf der Kommandozeile"
 
-#: ../../software/updates.rst:78
+#: ../../software/updates.rst:77
 msgid ""
 "An individual UCS system can be updated using the :command:`univention-"
 "upgrade` command in the command line. A check is performed to establish "
@@ -1515,7 +1270,7 @@ msgstr ""
 "Bestätigung einer Nachfrage installiert werden. Außerdem werden Paket-"
 "Aktualisierungen durchgeführt, z.B. im Rahmen eines Errata-Updates."
 
-#: ../../software/updates.rst:84
+#: ../../software/updates.rst:83
 msgid ""
 "Remote updating over SSH is not advisable as this may result in the "
 "update procedure being aborted. If updates should occur over a network "
@@ -1532,11 +1287,11 @@ msgstr ""
 ":command:`screen` oder :command:`at` eingesetzt werden, die auf allen "
 "Systemrollen installiert sind."
 
-#: ../../software/updates.rst:96
+#: ../../software/updates.rst:95
 msgid "Updating systems via a policy"
 msgstr "Aktualisierung von Systemen über eine Rechner-Richtlinie"
 
-#: ../../software/updates.rst:98
+#: ../../software/updates.rst:97
 msgid ""
 "An update for more than one computer can be configured with an *Automatic"
 " updates* policy in the UMC modules :guilabel:`Computers` and "
@@ -1546,11 +1301,11 @@ msgstr ""
 ":guilabel:`Rechner` lässt sich ein Update für mehrere Rechner "
 "konfigurieren (siehe auch :ref:`central-policies`)."
 
-#: ../../software/updates.rst:107
+#: ../../software/updates.rst:103 ../../software/updates.rst:106
 msgid "Updating UCS systems using an update policy"
 msgstr "Aktualisierung eines UCS-Systems über eine Update-Richtlinie"
 
-#: ../../software/updates.rst:109
+#: ../../software/updates.rst:108
 msgid ""
 "A release update is only run when the *Activate release updates* "
 "selection field is activated."
@@ -1558,7 +1313,7 @@ msgstr ""
 "Nur wenn das Auswahlfeld *Aktiviere Release-Updates* aktiviert ist, wird "
 "eine Release-Aktualisierung durchgeführt."
 
-#: ../../software/updates.rst:112
+#: ../../software/updates.rst:111
 msgid ""
 "The *Update to this UCS version* input field includes the version number "
 "up to which the system should be updated, for example ``5.0-0``. If no "
@@ -1570,7 +1325,7 @@ msgstr ""
 "``5.0-0``. Wird keine Angabe gemacht, aktualisiert sich das System bis "
 "zur höchsten verfügbaren Versionsnummer."
 
-#: ../../software/updates.rst:116
+#: ../../software/updates.rst:115
 msgid ""
 "The point at which the update should be performed is configured via a "
 "*Maintenance* policy (see :ref:`computers-softwaremanagement-maintenance-"
@@ -1580,7 +1335,7 @@ msgstr ""
 "eine *Paketpflege*-Richtlinie konfiguriert (siehe :ref:`computers-"
 "softwaremanagement-maintenance-policy`)."
 
-#: ../../software/updates.rst:120
+#: ../../software/updates.rst:119
 msgid ""
 "The messages created during the update are written to the file "
 ":file:`/var/log/univention/updater.log`."
@@ -1588,11 +1343,11 @@ msgstr ""
 "Die während der Aktualisierung erzeugten Meldungen werden in die Datei "
 ":file:`/var/log/univention/updater.log` geschrieben."
 
-#: ../../software/updates.rst:126
+#: ../../software/updates.rst:125
 msgid "Post-processing of release updates"
 msgstr "Nachbereitung von Release-Updates"
 
-#: ../../software/updates.rst:128
+#: ../../software/updates.rst:127
 msgid ""
 "Once a release update has been performed successfully, a check should be "
 "made for whether new or updated join scripts need to be run."
@@ -1600,7 +1355,7 @@ msgstr ""
 "Nach erfolgreicher Durchführung eines Release-Updates sollte geprüft "
 "werden, ob neue oder aktualisierte Join-Skripte ausgeführt werden müssen."
 
-#: ../../software/updates.rst:131
+#: ../../software/updates.rst:130
 msgid ""
 "Either the UMC module :guilabel:`Domain join` or the command line program"
 " :command:`univention-run-join-scripts` is used for checking and starting"
@@ -1611,11 +1366,11 @@ msgstr ""
 "Kommandozeilenprogramm :command:`univention-run-join-scripts` (siehe :ref"
 ":`linux-domain-join`)."
 
-#: ../../software/updates.rst:139
+#: ../../software/updates.rst:138
 msgid "Troubleshooting in case of update problems"
 msgstr "Fehlersuche bei Updateproblemen"
 
-#: ../../software/updates.rst:141
+#: ../../software/updates.rst:140
 msgid ""
 "The messages generated during updates are written to the "
 ":file:`/var/log/univention/updater.log` file, which can be used for more "
@@ -1625,7 +1380,7 @@ msgstr ""
 ":file:`/var/log/univention/updater.log` geschrieben, die zur weiteren "
 "Fehleranalyse herangezogen werden kann."
 
-#: ../../software/updates.rst:145
+#: ../../software/updates.rst:144
 msgid ""
 "The status of the |UCSUCR| variables before the release update is saved "
 "in the :file:`/var/univention-backup/update-to-TARGETRELEASEVERSION/` "
@@ -1636,3 +1391,328 @@ msgstr ""
 "dem Verzeichnis :file:`/var/univention-backup/update-to-"
 "ZIELRELEASEVERSION/` gesichert. Damit kann geprüft werden, ob und welche "
 "Variablen im Rahmen des Updates verändert wurden. "
+
+#~ msgid ""
+#~ "A *Maintenance* policy (see :ref:`central-"
+#~ "policies`) in the UMC modules for "
+#~ "computer and domain management can be"
+#~ " used to specify a point at "
+#~ "which the following steps should be "
+#~ "performed:"
+#~ msgstr ""
+#~ "Mit einer :guilabel:`Paketpflege`-Richtlinie (siehe"
+#~ " auch :ref:`central-policies`) in den "
+#~ "UMC-Modulen zur Rechner- und "
+#~ "Domänenverwaltung kann ein Zeitpunkt "
+#~ "vorgegeben werden, an dem die folgenden"
+#~ " Schritte durchgeführt werden:"
+
+#~ msgid ""
+#~ "Check for available release updates to"
+#~ " be installed (see :ref:`computers-"
+#~ "softwaremanagement-release-policy`) and, if "
+#~ "applicable, installation."
+#~ msgstr ""
+#~ "Prüfung auf verfügbare und zu "
+#~ "installierende Release-Updates (siehe :ref"
+#~ ":`computers-softwaremanagement-release-policy`) "
+#~ "und gegebenenfalls Installation"
+
+#~ msgid ""
+#~ "Installation/deinstallation of package lists "
+#~ "(see :ref:`computers-softwaremanagement-package-"
+#~ "lists`)"
+#~ msgstr ""
+#~ "Installation/Deinstallation von Paketlisten (siehe"
+#~ " :ref:`computers-softwaremanagement-package-"
+#~ "lists`)"
+
+#~ msgid "Installation of available errata updates"
+#~ msgstr "Installation verfügbarer Errata-Updates"
+
+#~ msgid ""
+#~ "Alternatively, the updates can also be"
+#~ " performed when the system is booting"
+#~ " or shut down."
+#~ msgstr ""
+#~ "Alternativ können die Aktualisierungen auch"
+#~ " beim Systemstart oder beim Herunterfahren"
+#~ " des Systems erfolgen."
+
+#~ msgid "Perform maintenance after system startup"
+#~ msgstr "Paketpflege durchführen nach Hochfahren des Systems"
+
+#~ msgid ""
+#~ "If this option is activated, the "
+#~ "update steps are performed when the "
+#~ "computer is started up."
+#~ msgstr ""
+#~ "Falls diese Option aktiviert ist, werden"
+#~ " die Aktualisierungsschritte während des "
+#~ "Startvorgangs des Rechners durchgeführt. "
+
+#~ msgid "Perform maintenance before system shutdown"
+#~ msgstr "Paketpflege durchführen vor Herunterfahren des Systems"
+
+#~ msgid ""
+#~ "If this option is activated, the "
+#~ "update steps are performed when the "
+#~ "computer is shut down."
+#~ msgstr ""
+#~ "Falls diese Option aktiviert ist, werden"
+#~ " die Aktualisierungsschritte beim Herunterfahren"
+#~ " des Rechners durchgeführt."
+
+#~ msgid "Use Cron settings"
+#~ msgstr "Cron Einstellung benutzen"
+
+#~ msgid ""
+#~ "If this flag is activated, the "
+#~ "fields *Month*, *Day of week*, *Day*,"
+#~ " *Hour* and *Minute* can be used "
+#~ "to specify an exact time when the"
+#~ " update steps should be performed."
+#~ msgstr ""
+#~ "Wird dieses Feld aktiviert, kann über"
+#~ " die Felder *Monat*, *Wochentag*, *Tag*,"
+#~ " *Stunde* und *Minute* ein genauer "
+#~ "Zeitpunkt angegeben werden, an dem die"
+#~ " Aktualisierungsschritte durchgeführt werden "
+#~ "sollen."
+
+#~ msgid "Reboot after maintenance"
+#~ msgstr "Nach Paketpflege neu starten"
+
+#~ msgid ""
+#~ "This option allows you to perform "
+#~ "an automatic system restart after "
+#~ "release updates either directly or after"
+#~ " a specified time period of hours."
+#~ msgstr ""
+#~ "Diese Option ermöglicht es, nach "
+#~ "Release-Aktualisierungen optional einen "
+#~ "automatischen Neustart des Systems "
+#~ "durchzuführen, entweder direkt oder nach "
+#~ "dem angegebenen Zeitintervall in Stunden."
+
+#~ msgid ""
+#~ "The software monitor is a database "
+#~ "in which information is stored "
+#~ "concerning the software packages installed "
+#~ "across all UCS systems. This database"
+#~ " offers an administrator an overview "
+#~ "of which release and package versions"
+#~ " are installed in the domain and "
+#~ "offers information for the step-by-"
+#~ "step updating of a UCS domain and"
+#~ " for use in identifying problems."
+#~ msgstr ""
+#~ "Der Software-Monitor ist eine Datenbank,"
+#~ " in der Informationen über die auf"
+#~ " UCS-Systemen installierten Softwarepakete "
+#~ "aufgezeichnet werden.  Durch diese Datenbank"
+#~ " kann sich ein Administrator einen "
+#~ "Überblick verschaffen, welche Release- und "
+#~ "Paketversionen auf den Systemen der "
+#~ "Domäne installiert sind und diese "
+#~ "Informationen bei der schrittweisen "
+#~ "Aktualisierung einer UCS-Domäne nutzen "
+#~ "und Installations-Probleme erkennen."
+
+#~ msgid ""
+#~ "The software monitor can be installed"
+#~ " from the Univention App Center with"
+#~ " the application :program:`Software installation"
+#~ " monitor`. Alternatively, the software "
+#~ "package :program:`univention-pkgdb` can be "
+#~ "installed. Additional information can be "
+#~ "found in :ref:`computers-softwaremanagement-"
+#~ "install-software`."
+#~ msgstr ""
+#~ "Der Software-Monitor kann mit der "
+#~ "Applikation *Software-Installationsmonitor* aus "
+#~ "dem Univention App Center installiert "
+#~ "werden. Alternativ kann das Softwarepaket "
+#~ ":program:`univention-pkgdb` installiert werden. "
+#~ "Weitere Informationen finden sich in "
+#~ ":ref:`computers-softwaremanagement-install-"
+#~ "software`."
+
+#~ msgid ""
+#~ "UCS systems update their entries "
+#~ "automatically when software is installed, "
+#~ "uninstalled or updated. The system on"
+#~ " which the software monitor is "
+#~ "operated is located by the DNS "
+#~ "service record ``_pkgdb._tcp``."
+#~ msgstr ""
+#~ "UCS-Systeme aktualisieren ihre Einträge "
+#~ "bei der Installation, Entfernung und "
+#~ "Aktualisierung von Software automatisch. Das"
+#~ " System, auf dem der Software-Monitor"
+#~ " betrieben wird, wird dabei durch den"
+#~ " DNS-Service-Record ``_pkgdb._tcp`` "
+#~ "lokalisiert."
+
+#~ msgid ""
+#~ "The software monitor brings its own "
+#~ "UMC module :guilabel:`Software monitor`. The"
+#~ " following functions are available:"
+#~ msgstr ""
+#~ "Der Software-Monitor bringt sein eigenes"
+#~ " UMC-Modul :guilabel:`Software-Monitor` "
+#~ "mit. Folgende Funktionen stehen zur "
+#~ "Verfügung:"
+
+#~ msgid "Systems"
+#~ msgstr "Systeme"
+
+#~ msgid ""
+#~ "allows to search for the version "
+#~ "numbers of installed systems. It is "
+#~ "possible to search for system names, "
+#~ "UCS versions and system roles."
+#~ msgstr ""
+#~ "erlaubt die Suche nach den installierten"
+#~ " Versionsständen von UCS-Systemen. Es "
+#~ "kann nach Systemnamen, UCS-Versionen und"
+#~ " Systemrollen gesucht werden."
+
+#~ msgid "Packages"
+#~ msgstr "Pakete"
+
+#~ msgid ""
+#~ "allows to search in the installation "
+#~ "data tracked by the package status "
+#~ "database. Besides searching for a "
+#~ "*Package name* there are various search"
+#~ " possibilities available for the "
+#~ "installation status of packages:"
+#~ msgstr ""
+#~ "ermöglicht die Suche in den von "
+#~ "der Paketstatusdatenbank erfassten "
+#~ "Installationsdaten. Neben der Suche nach "
+#~ "*Paketnamen* gibt es auch die folgenden"
+#~ " Suchmöglichkeiten zu den Installationszuständen"
+#~ " von Paketen:"
+
+#~ msgid "Selection state"
+#~ msgstr "Auswahlstatus"
+
+#~ msgid ""
+#~ "The *selection state* influences the "
+#~ "action taken when updating a package."
+#~ " ``Install`` is used to select a "
+#~ "package for installation. If a package"
+#~ " is configured to ``Hold`` it will"
+#~ " be excluded from further updates. "
+#~ "There are two possibilities for "
+#~ "uninstalling a package: A package "
+#~ "removed with ``DeInstall`` keeps locally "
+#~ "created configuration data, whilst a "
+#~ "package removed with ``Purge`` is "
+#~ "completely deleted."
+#~ msgstr ""
+#~ "Der *Auswahlstatus* beeinflusst das Verhalten"
+#~ " bei der Aktualisierung eines Pakets. "
+#~ "Durch ``Install`` wird ein Paket zur "
+#~ "Installation ausgewählt. Ist ein Paket "
+#~ "auf ``Hold`` konfiguriert, so wird es"
+#~ " von weiterer Aktualisierung ausgenommen. "
+#~ "Es existieren zwei Möglichkeiten ein "
+#~ "Paket zu deinstallieren: Ein mit "
+#~ "``DeInstall`` entferntes Paket hält lokal "
+#~ "erzeugte Konfigurations-Daten weiterhin vor,"
+#~ " während ein mit ``Purge`` entferntes "
+#~ "Paket komplett gelöscht wird."
+
+#~ msgid "Installation state"
+#~ msgstr "Installationsstatus"
+
+#~ msgid ""
+#~ "The *installation state* describes the "
+#~ "status of an installed package in "
+#~ "relation to upcoming updates. The normal"
+#~ " status is ``Ok``, which leads to "
+#~ "a package being updated when a "
+#~ "newer version exists. If a package "
+#~ "is configured to ``Hold`` it will "
+#~ "be excluded from the update."
+#~ msgstr ""
+#~ "Der *Installationsstatus* beschreibt den "
+#~ "Status eines installierten Pakets im "
+#~ "Hinblick auf kommende Aktualisierungen. Der"
+#~ " Normalfall ist ``Ok``, was dazu "
+#~ "führt, dass ein Paket bei Vorhandensein"
+#~ " einer aktuelleren Version aktualisiert "
+#~ "würde. Ist ein Paket auf ``Hold`` "
+#~ "konfiguriert, so wird es von der "
+#~ "Aktualisierung ausgenommen."
+
+#~ msgid "Package state"
+#~ msgstr "Paketstatus"
+
+#~ msgid ""
+#~ "The *package state* describes the status"
+#~ " of a setup package. The normal "
+#~ "status here is ``Installed`` for "
+#~ "installed packages and ``ConfigFiles`` for "
+#~ "removed packages. All other statuses "
+#~ "appear when the package's installation "
+#~ "was canceled in different phases."
+#~ msgstr ""
+#~ "Der *Paketstatus* beschreibt den Zustand "
+#~ "eines eingerichteten Pakets. Der Normalfall"
+#~ " ist ``Installed`` für installierte und "
+#~ "``ConfigFiles`` für entfernte Pakete, alle "
+#~ "übrigen Zustände entstehen, wenn die "
+#~ "Installation des Pakets in verschiedenen "
+#~ "Phasen abgebrochen wurde."
+
+#~ msgid "Searching for packages in the software monitor"
+#~ msgstr "Suche nach Paketen im Software-Monitor"
+
+#~ msgid ""
+#~ "If you do not wish UCS systems "
+#~ "to store installation processes in the"
+#~ " software monitor (e.g., when there "
+#~ "is no network connection to the "
+#~ "database), this can be arranged by "
+#~ "setting the |UCSUCRV| :envvar:`pkgdb/scan` to"
+#~ " ``no``."
+#~ msgstr ""
+#~ "Wenn verhindert werden soll, dass "
+#~ "UCS-Systeme Installationsvorgänge im Software-"
+#~ "Monitor aufzeichnen, etwa weil keine "
+#~ "Netzwerkverbindung zur Datenbank besteht, kann"
+#~ " dies durch Setzen der |UCSUCRV| "
+#~ ":envvar:`pkgdb/scan` auf ``no`` abgeschaltet "
+#~ "werden."
+
+#~ msgid ""
+#~ "Should storing be reactivated at a "
+#~ "later date, the command :command"
+#~ ":`univention-pkgdb-scan` must be executed"
+#~ " to ensure that package versions "
+#~ "installed in the meanwhile are also "
+#~ "adopted in the database."
+#~ msgstr ""
+#~ "Wenn die Aufzeichnungen danach wieder "
+#~ "aktiviert werden, muss das Kommando "
+#~ ":command:`univention-pkgdb-scan` ausgeführt "
+#~ "werden, damit die in der Zwischenzeit"
+#~ " installierten Paketversionen in die "
+#~ "Datenbank übernommen werden."
+
+#~ msgid ""
+#~ "The following command can be used "
+#~ "to remove a system's program inventory"
+#~ " from the database again:"
+#~ msgstr ""
+#~ "Mit dem folgenden Befehl kann der "
+#~ "Programmbestand eines Systems wieder aus "
+#~ "der Datenbank entfernt werden:"
+
+#~ msgid "$ univention-pkgdb-scan --remove-system [HOSTNAME]"
+#~ msgstr "$ univention-pkgdb-scan --remove-system [HOSTNAME]"
+
