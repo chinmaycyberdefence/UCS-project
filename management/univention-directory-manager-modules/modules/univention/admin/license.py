@@ -4,7 +4,9 @@
 """|UDM| wrapper around :py:mod:`univention.license` that translates error codes to exceptions"""
 
 import collections
+from datetime import UTC, datetime, timedelta
 
+import ldap
 from ldap.filter import filter_format
 
 import univention.admin.filter
@@ -57,7 +59,8 @@ class License:
 
     def __init__(self):
         if _license:
-            raise Exception('never create this object directly')
+            raise RuntimeError('never create this object directly')
+
         self.new_license = False
         self.disable_add = 0
         self._expired = False
@@ -87,6 +90,7 @@ class License:
             custom_username('Standard User'),  # SBS role
             custom_username('WebWorkplaceTools'),  # SBS role "Standard User with administration links"
             'IUSR_WIN-*',  # IIS account
+            'sys-idp-user',
         )
         self.sysAccountsFound = 0
         self.licenses = {
@@ -406,22 +410,47 @@ class License:
         if version not in self.licenses:
             version = '2'
         if self.licenses[version][obj] and self.licenses[version][obj] != 'unlimited':
-            result = lo.authz_connection.searchDn(filter=self.filters[version][obj])
-            if result is None:
-                self.real[version][obj] = 0
-            else:
-                self.real[version][obj] = len(result)
+            self.real[version][obj] = self.__cache(lo, version, obj)
             log.debug('Univention License', license=self.names[version][obj], count=self.real[version][obj])
         else:
             self.real[version][obj] = 0
+
+    def __cache(self, lo, version, obj):
+        if self.real[version][obj] != 0:
+            return self.real[version][obj]
+
+        licenses = lo.authz_connection.search(filter='(&(objectClass=univentionLicense)(univentionLicenseModule=admin))', attr=['modifyTimestamp', 'univentionUsedLicenseUsers', 'univentionUsedLicenseServers', 'univentionUsedLicenseManagedClients', 'univentionUsedLicenseCorporateClients'])
+        try:
+            dn, attrs = licenses[0]
+        except IndexError:
+            dn, attrs = '', {}
+
+        usedkey = self.keys[version][obj].replace('univentionLicense', 'univentionUsedLicense')
+        value = int(attrs.get(usedkey, [b'0'])[0].decode('ASCII'))
+        if value and value < int(self.licenses[version][obj]):
+            dt = datetime.strptime(attrs['modifyTimestamp'][0].decode('ASCII'), "%Y%m%d%H%M%SZ").replace(tzinfo=UTC)
+            now = datetime.now(UTC)
+
+            if now - dt > timedelta(days=1):
+                return value
+
+        result = lo.authz_connection.searchDn(filter=self.filters[version][obj])
+        if result is not None:
+            result = len(result)
+            try:
+                lo.authz_connection.modify(dn, [(usedkey, [b'X'], [str(result).encode('ASCII')])])
+            except (univention.admin.uexceptions.base, ldap.LDAPError):
+                pass
+            return result
+        return 0
 
     def __raiseException(self):
         if self.error != 0:
             if self.error == -1:
                 raise univention.admin.uexceptions.licenseNotFound()
-            elif self.error == 2:
+            elif self.error & 2 == 2:
                 raise univention.admin.uexceptions.licenseExpired()
-            elif self.error == 4:
+            elif self.error & 4 == 4:
                 raise univention.admin.uexceptions.licenseWrongBaseDn()
             else:
                 raise univention.admin.uexceptions.licenseInvalid()
