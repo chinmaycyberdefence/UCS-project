@@ -106,7 +106,7 @@ class License:
                 License.USERS: None,
                 License.SERVERS: None,
                 License.MANAGEDCLIENTS: None,
-                License.CORPORATECLIENTS: None,
+                # License.CORPORATECLIENTS: None,
             },
         }
         self.real = {
@@ -122,7 +122,7 @@ class License:
                 License.USERS: 0,
                 License.SERVERS: 0,
                 License.MANAGEDCLIENTS: 0,
-                License.CORPORATECLIENTS: 0,
+                # License.CORPORATECLIENTS: 0,
             },
         }
         self.names = {
@@ -138,7 +138,7 @@ class License:
                 License.USERS: 'Users',
                 License.SERVERS: 'Servers',
                 License.MANAGEDCLIENTS: 'Managed Clients',
-                License.CORPORATECLIENTS: 'Corporate Clients',
+                # License.CORPORATECLIENTS: 'Corporate Clients',
             },
         }
         self.keys = {
@@ -154,7 +154,7 @@ class License:
                 License.USERS: 'univentionLicenseUsers',
                 License.SERVERS: 'univentionLicenseServers',
                 License.MANAGEDCLIENTS: 'univentionLicenseManagedClients',
-                License.CORPORATECLIENTS: 'univentionLicenseCorporateClients',
+                # License.CORPORATECLIENTS: 'univentionLicenseCorporateClients',
             },
         }
         self.filters = {
@@ -171,7 +171,7 @@ class License:
                 License.SERVERS: '(&(|(objectClass=univentionDomainController)(objectClass=univentionMemberServer))(!(univentionObjectFlag=docker)))',
                 # Managed Clients, Windows Clients, Ubuntu Clients, Linux Clients, MaxOS X Clients
                 License.MANAGEDCLIENTS: '(&%s)' % ''.join([LDAP_FILTER_managedclients, ldap_filter_not_objectflag(managedclient_exclude_objectflags)]),
-                License.CORPORATECLIENTS: '(&(objectclass=univentionCorporateClient))',
+                # License.CORPORATECLIENTS: '(&(objectclass=univentionCorporateClient))',
             },
         }
         self.__selected = False
@@ -309,19 +309,19 @@ class License:
                 self.__countObject(License.USERS, lo)
                 self.__countObject(License.SERVERS, lo)
                 self.__countObject(License.MANAGEDCLIENTS, lo)
-                self.__countObject(License.CORPORATECLIENTS, lo)
+                # self.__countObject(License.CORPORATECLIENTS, lo)
 
                 lic = (
                     self.licenses[self.version][License.USERS],
                     self.licenses[self.version][License.SERVERS],
                     self.licenses[self.version][License.MANAGEDCLIENTS],
-                    self.licenses[self.version][License.CORPORATECLIENTS],
+                    # self.licenses[self.version][License.CORPORATECLIENTS],
                 )
                 real = (
                     self.real[self.version][License.USERS],
                     self.real[self.version][License.SERVERS],
                     self.real[self.version][License.MANAGEDCLIENTS],
-                    self.real[self.version][License.CORPORATECLIENTS],
+                    # self.real[self.version][License.CORPORATECLIENTS],
                 )
                 self.licenseKeyID = self.__getValue('univentionLicenseKeyID', '')
                 self.licenseSupport = self.__getValue('univentionLicenseSupport', '0')
@@ -373,13 +373,13 @@ class License:
                 lic_users,
                 _lic_servers,
                 lic_managedclients,
-                lic_corporateclients,
+                # lic_corporateclients,
             ) = lic
             (
                 real_users,
                 _real_servers,
                 real_managedclients,
-                real_corporateclients,
+                # real_corporateclients,
             ) = real
             if lic_users and self.__cmp_gt(int(real_users) - self.sysAccountsFound, lic_users):
                 disable_add = 6
@@ -388,8 +388,8 @@ class License:
             #    disable_add = 7
             if lic_managedclients and self.__cmp_gt(real_managedclients, lic_managedclients):
                 disable_add = 8
-            if lic_corporateclients and self.__cmp_gt(real_corporateclients, lic_corporateclients):
-                disable_add = 9
+            # if lic_corporateclients and self.__cmp_gt(real_corporateclients, lic_corporateclients):
+            #    disable_add = 9
         return disable_add
 
     def __countSysAccounts(self, lo):
@@ -496,9 +496,9 @@ class License:
             self.licenses[self.version][License.MANAGEDCLIENTS] = self.__getValue(
                 self.keys[self.version][License.MANAGEDCLIENTS], None, 'Managed Clients', 'Managed Clients not found',
             )
-            self.licenses[self.version][License.CORPORATECLIENTS] = self.__getValue(
-                self.keys[self.version][License.CORPORATECLIENTS], None, 'Corporate Clients', 'Corporate Clients not found',
-            )
+            # self.licenses[self.version][License.CORPORATECLIENTS] = self.__getValue(
+            #     self.keys[self.version][License.CORPORATECLIENTS], None, 'Corporate Clients', 'Corporate Clients not found',
+            # )
             self.types = self.__getValue('univentionLicenseProduct', ['Univention Corporate Server'], 'License Product', 'Product attribute not found')
             if not isinstance(self.types, list | tuple):
                 self.types = [self.types]
