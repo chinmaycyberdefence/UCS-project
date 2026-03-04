@@ -408,18 +408,20 @@ class access:
             assert univention.admin.license._license
             self.licensetypes = univention.admin.license._license.types
 
-            if res == 1:
-                self.allow_modify = False
-                raise univention.admin.uexceptions.licenseClients()
-            elif res == 2:
-                self.allow_modify = False
-                raise univention.admin.uexceptions.licenseAccounts()
-            elif res == 3:
-                self.allow_modify = False
-                raise univention.admin.uexceptions.licenseDesktops()
-            elif res == 4:
-                self.allow_modify = False
-                raise univention.admin.uexceptions.licenseGroupware()
+            if res == 0:
+                return
+            # if res == 1:
+            #     self.allow_modify = False
+            #     raise univention.admin.uexceptions.licenseClients()
+            # elif res == 2:
+            #     self.allow_modify = False
+            #     raise univention.admin.uexceptions.licenseAccounts()
+            # elif res == 3:
+            #     self.allow_modify = False
+            #     raise univention.admin.uexceptions.licenseDesktops()
+            # elif res == 4:
+            #     self.allow_modify = False
+            #     raise univention.admin.uexceptions.licenseGroupware()
             elif res == 5:
                 # Free for personal use edition
                 raise univention.admin.uexceptions.freeForPersonalUse()
