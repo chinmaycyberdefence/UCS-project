@@ -78,7 +78,6 @@ def format(label: str, num: int, max: str, expired: bool, cmp: Callable, ignored
 # def find_licenses(lo: univention.admin.uldap.access, baseDN: str, module: str = '*') -> list[str]:
 #     filter_str = filter_format('univentionLicenseModule=%s', [module])
 #     dirs = (
-#         f'cn=directory,cn=univention,{baseDN}',
 #         f'cn=default containers,cn=univention,{baseDN}',
 #     )
 #
