@@ -36,11 +36,13 @@ from ldap.controls.readentry import PostReadControl
 from ldap.controls.sss import SSSRequestControl
 from ldap.dn import explode_rdn
 from ldap.filter import filter_format
+from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Gauge, Info, generate_latest
 from tornado.concurrent import run_on_executor
 from tornado.web import Finish, HTTPError, RequestHandler
 
 import univention
 import univention.admin.authorization as udm_auth
+import univention.admin.license as udm_license
 import univention.admin.modules as udm_modules
 import univention.admin.objects as udm_objects
 import univention.admin.types as udm_types
@@ -65,7 +67,7 @@ from univention.admin.rest.utils import (
     RE_UUID, NotFound, _get_post_read_entry_uuid, _map_normalized_dn, decode_properties, parse_content_type, quote_dn,
     superordinate_names, unquote_dn,
 )
-from univention.config_registry import handler_set
+from univention.config_registry import handler_set, ucr_live
 from univention.lib.i18n import Translation
 from univention.management.console.config import ucr
 from univention.management.console.error import LDAP_ConnectionFailed, LDAP_ServerDown, UMC_Error, UnprocessableEntity
@@ -89,6 +91,8 @@ MAX_WORKERS = ucr.get('directory/manager/rest/max-worker-threads', 35)
 request_context = contextvars.ContextVar("request_context")
 
 log = univention.logging.Structured(logging.getLogger('MODULE'))
+
+registry = CollectorRegistry()
 
 
 class ResourceBase(SanitizerBase, HAL, HTML):
@@ -3224,8 +3228,46 @@ class ServiceSpecificPassword(Resource):
         self.content_negotiation(result)
 
 
-class ReloadAPI(Resource):
+ucs_version = Info('version_ucs', 'UCS version information', ['domain'], registry=registry)
+domain_users = Gauge('users_user_total', 'Total number of UDM objects of type users/user', ['domain'], registry=registry)
+license_limit_users = Gauge('settings_license_users_limit_total', 'Number of active users permitted by the installed license', ['domain'], registry=registry)
 
+
+class Metrics(Resource):
+    """Prometheus metrics endpoint."""
+
+    def get(self):
+        data = dict(ucr_live.items())
+        domain = data['domainname']
+        if data.get('version/version'):
+            ucs_version.labels(domain=domain).info(
+                {
+                    'ucs': data['version/version'],
+                    'patch': data['version/patchlevel'],
+                    'errata': data['version/erratalevel'],
+                    'license-uuid': data['uuid/license'],
+                    'system-uuid': data['uuid/system'],
+                },
+            )
+
+        lo, _po = get_machine_ldap_read_connection()
+        try:
+            udm_license.init_select(lo, "admin")
+        except udm_errors.base:
+            pass  # license invalid
+
+        limit = udm_license._license.licenses['2'][udm_license.License.USERS]
+        actual = udm_license._license.real['2'][udm_license.License.USERS]
+        limit = int(limit) if limit != 'unlimited' else float('inf')
+        actual = int(actual) if actual else -1
+
+        domain_users.labels(domain=domain).set(actual)
+        license_limit_users.labels(domain=domain).set(limit)
+        self.set_header('Content-Type', CONTENT_TYPE_LATEST)
+        self.write(generate_latest(registry))
+
+
+class ReloadAPI(Resource):
     # this sends a SIGUSR1 to the parent process, which upon USR1
     # in the processes=1 case, reloads all child processes with SIGHUP (by calling signal_handler_reload)
     # in the processes>1 case, sends SIGHUP to its (multiprocess) parent, which reloads all child processes
@@ -3306,6 +3348,7 @@ class Application(tornado.web.Application):
             (f"{root_path}/udm/(users/user)/{dn}/service-specific-password", ServiceSpecificPassword),
             (f"{root_path}/udm/progress/([a-z0-9]{{8}}-[a-z0-9]{{4}}-[a-z0-9]{{4}}-[a-z0-9]{{4}}-[a-z0-9]{{12}})", Operations),
             (rf"{root_path}/udm/((?:css|js|img|schema|swaggerui)/.*)", tornado.web.StaticFileHandler, {"path": "/var/www/univention/udm", "default_filename": "index.html"}),
+            (rf"{root_path}/udm/-/metrics", Metrics),
             (rf"{root_path}/udm/-/reload", ReloadAPI),
             # TODO: decorator for dn argument, which makes sure no invalid dn syntax is used
         ], default_handler_class=Nothing, **settings)
