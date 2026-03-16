@@ -85,12 +85,6 @@ define([
 			}
 
 			var entries = {};
-			if (this.licenseInfo.licenseVersion === 'gpl') {
-				entries = [
-					[_('License type'), _('GPL')],
-					[_('You are using a GPL license which is not eligible for maintenance or support claims.')]
-				];
-			} else {
 				// content: license info and upload widgets
 				var product = '';
 				if (this.licenseInfo.oemProductTypes.length === 0) {
@@ -149,7 +143,6 @@ define([
 						[_('Valid product types'), product]
 					];
 				}
-			}
 
 			// render information
 			var html = array.map(entries, function(ientry) {
