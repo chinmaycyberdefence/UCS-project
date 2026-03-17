@@ -401,6 +401,11 @@ class access:
         self.check_license()
 
     def check_license(self) -> None:
+        """
+        Check if the license exceeded allowed object count.
+
+        :raises univention.admin.uexceptions.licenseError: If the object count is exceeded.
+        """
         if self.require_license:
             mapping = {
                 1: univention.admin.uexceptions.licenseClients,
