@@ -421,7 +421,7 @@ class access:
                 11: univention.admin.uexceptions.licenseDVSClients,
             }
             code = univention.admin.license.init_select(self.lo, 'admin')
-            # self._validateLicense()  # throws more exceptions in case the license could not be found
+            # init_select itself throws futher exceptions in case the license could not be found, is expired, signature is invalid!
             if code in mapping:
                 raise mapping[code]
 
