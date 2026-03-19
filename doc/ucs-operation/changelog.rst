@@ -24,6 +24,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 19. Mar 2026
+     - Document
+     - Add missing chapter introductions and align them to the same pattern.
+
    * - 17. Mar 2026
      - :ref:`doc-entry`
      - Add introduction for the Nubus for UCS Operation Manual.
@@ -59,3 +63,38 @@ Year 2026
    * - 18. Feb 2026
      - :ref:`management-interface-license`
      - Add how to activate the UCS license.
+
+   * - 17. Feb 2026
+     - :ref:`management-interface-theming`
+     - Add section about how to customize the theme of the *Management UI*.
+
+   * - 10. Feb 2026
+     - :ref:`lifecycle-app-center`
+     - Add section about Univention App Center
+
+   * - 09. Feb 2026
+     - :ref:`lifecycle-package-installation-management`
+     - Add section about package installation and package management.
+
+   * - 05. Feb 2026
+     - :ref:`lifecycle-local-repository-servers`
+     - Add section about local repository servers.
+
+   * - 27. Jan 2026
+     - :ref:`lifecycle-update-strategies`
+     - Add section about update strategies for Nubus for UCS.
+
+   * - 26. Jan 2026
+     - :ref:`lifecycle-perform-updates`
+     - Add section about how to make updates for Nubus for UCS.
+   * - 26. Jan 2026
+     - :ref:`lifecycle-versioning`
+     - Add section about versioning of Nubus for UCS.
+
+   * - 22. Jan 2026
+     - :ref:`deployment-primary-dn-resilience-fault-tolerant-setup`
+     - Add section about fault-tolerant domain setup.
+
+   * - 20. Jan 2026
+     - :ref:`Backup to Primary promotion`
+     - Add section about promotion to :term:`Primary Directory Node`.
