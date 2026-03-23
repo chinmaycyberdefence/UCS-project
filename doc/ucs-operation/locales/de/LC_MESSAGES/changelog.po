@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-23 13:51+0000\n"
-"PO-Revision-Date: 2026-03-23 15:42+0100\n"
+"PO-Revision-Date: 2026-03-23 16:14+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -54,7 +54,7 @@ msgstr "Dokument"
 
 #: ../../changelog.rst:29
 msgid "Add missing chapter introductions and align them to the same pattern."
-msgstr "Fehlende Kapiteleinleitungen hinzugefügt und auf dasselbe Muster ausgerichtet."
+msgstr "Fehlende Einleitungen für Kapitel hinzugefügt und auf dasselbe Muster ausgerichtet."
 
 #: ../../changelog.rst:32
 msgid ":ref:`doc-entry`"
@@ -155,7 +155,7 @@ msgstr ":ref:`lifecycle-app-center`"
 
 #: ../../changelog.rst:73
 msgid "Add section about Univention App Center"
-msgstr "Abschnitt über das Univention App Center hinzugefügt."
+msgstr "Abschnitt über Univention App Center hinzugefügt."
 
 #: ../../changelog.rst:76
 msgid ":ref:`lifecycle-package-installation-management`"
@@ -279,7 +279,7 @@ msgstr ":ref:`password-management-windows-client`"
 
 #: ../../changelog.rst:139
 msgid "Add section about Samba domain password policy."
-msgstr "Abschnitt über die Samba-Domänen-Passwortrichtlinie hinzugefügt."
+msgstr "Abschnitt über die Passwortrichtlinien in Samba-Domänen hinzugefügt."
 
 #: ../../changelog.rst:142
 msgid ":ref:`password-management-policies`"
